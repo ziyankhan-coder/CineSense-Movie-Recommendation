@@ -371,6 +371,209 @@ h1, h2, h3, h4, .nav-brand {
   color: var(--text-muted);
 }
 
+/* =============================================
+   CINESENSE LOADING SCREEN
+   ============================================= */
+.cinesense-loader {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at top, #1a0a0a 0%, #07070a 60%);
+  padding: 2rem 1rem;
+  gap: 1.2rem;
+  overflow: hidden;
+}
+
+.loader-film-strip {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+.film-emoji {
+  font-size: 1.6rem;
+  animation: filmBounce 1.2s ease-in-out infinite alternate;
+}
+@keyframes filmBounce {
+  from { transform: translateY(0px); opacity: 0.5; }
+  to   { transform: translateY(-10px); opacity: 1; }
+}
+
+.loader-logo {
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -1px;
+}
+.loader-logo span {
+  color: var(--primary);
+}
+.loader-tagline {
+  color: #aaa;
+  font-size: 0.95rem;
+  margin-top: -0.5rem;
+  letter-spacing: 0.5px;
+}
+
+.loader-reel {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0.5rem 0;
+}
+.reel-ring {
+  position: absolute;
+  border-radius: 50%;
+  border-style: solid;
+  border-color: transparent;
+}
+.ring1 {
+  width: 90px; height: 90px;
+  border-top-color: var(--primary);
+  border-width: 3px;
+  animation: spin 1s linear infinite;
+}
+.ring2 {
+  width: 68px; height: 68px;
+  border-right-color: #e5091470;
+  border-width: 3px;
+  animation: spin 1.5s linear infinite reverse;
+}
+.ring3 {
+  width: 46px; height: 46px;
+  border-bottom-color: var(--primary);
+  border-width: 2px;
+  animation: spin 2s linear infinite;
+}
+.reel-core {
+  font-size: 1.4rem;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.2); }
+}
+
+.loader-title {
+  font-size: 1.4rem;
+  color: #fff;
+  font-weight: 700;
+  margin: 0;
+}
+
+.loader-info-cards {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 820px;
+  width: 100%;
+}
+.info-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(229,9,20,0.25);
+  border-radius: 12px;
+  padding: 1rem 1.2rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  flex: 1;
+  min-width: 220px;
+  max-width: 260px;
+  backdrop-filter: blur(4px);
+  transition: border-color 0.3s;
+}
+.info-card:hover {
+  border-color: var(--primary);
+}
+.info-icon {
+  font-size: 1.8rem;
+  flex-shrink: 0;
+}
+.info-card strong {
+  color: #fff;
+  font-size: 0.9rem;
+  display: block;
+  margin-bottom: 0.3rem;
+}
+.info-card p {
+  color: #999;
+  font-size: 0.78rem;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.loader-progress-wrap {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+.loader-progress-bar {
+  width: 100%;
+  height: 6px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.loader-progress-fill {
+  height: 100%;
+  width: 30%;
+  background: linear-gradient(90deg, var(--primary), #ff6b6b);
+  border-radius: 99px;
+  animation: progressAnim 2.5s ease-in-out infinite;
+}
+@keyframes progressAnim {
+  0%   { width: 10%; margin-left: 0%; }
+  50%  { width: 60%; margin-left: 20%; }
+  100% { width: 10%; margin-left: 85%; }
+}
+.loader-progress-label {
+  color: #777;
+  font-size: 0.8rem;
+  margin: 0;
+  animation: labelPulse 2s ease-in-out infinite;
+}
+@keyframes labelPulse {
+  0%, 100% { opacity: 0.5; }
+  50%       { opacity: 1; }
+}
+
+.loader-tech-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  max-width: 600px;
+}
+.tech-pill {
+  background: rgba(229,9,20,0.12);
+  border: 1px solid rgba(229,9,20,0.3);
+  color: #e50914;
+  font-size: 0.72rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 99px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+@media (max-width: 600px) {
+  .loader-logo { font-size: 2rem; }
+  .loader-title { font-size: 1.1rem; text-align: center; }
+  .info-card { min-width: 100%; max-width: 100%; }
+  .film-emoji { font-size: 1.2rem; }
+  .loader-film-strip { gap: 0.5rem; }
+}
+
 /* =========================================
    REVIEW SECTION PROFESSIONAL UI
    ========================================= */

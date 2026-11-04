@@ -103,7 +103,71 @@ function Home() {
   };
 
   if (loading) {
-    return <div className="loading">Loading Movies from Database...</div>;
+    return (
+      <div className="cinesense-loader">
+        {/* Animated Film Strip Header */}
+        <div className="loader-film-strip">
+          {['🎬','🎥','🍿','🎞️','⭐','🎭','🎬','🎥'].map((emoji, i) => (
+            <span key={i} className="film-emoji" style={{ animationDelay: `${i * 0.15}s` }}>{emoji}</span>
+          ))}
+        </div>
+
+        {/* Logo */}
+        <div className="loader-logo">Cine<span>Sense</span></div>
+        <p className="loader-tagline">AI-Powered Movie Recommendation System</p>
+
+        {/* Spinning Reel */}
+        <div className="loader-reel">
+          <div className="reel-ring ring1"></div>
+          <div className="reel-ring ring2"></div>
+          <div className="reel-ring ring3"></div>
+          <div className="reel-core">🎬</div>
+        </div>
+
+        {/* Main Status Message */}
+        <h2 className="loader-title">Waking Up the AI Engine...</h2>
+
+        {/* Info Cards */}
+        <div className="loader-info-cards">
+          <div className="info-card">
+            <span className="info-icon">☁️</span>
+            <div>
+              <strong>Free Cloud Hosting</strong>
+              <p>Backend runs on Render's free tier — it sleeps after 15 mins of inactivity to save resources.</p>
+            </div>
+          </div>
+          <div className="info-card">
+            <span className="info-icon">🧠</span>
+            <div>
+              <strong>Loading ML Model</strong>
+              <p>Our Cosine Similarity model is reading a 5,000+ movie dataset (CSV + Pickle files) into memory.</p>
+            </div>
+          </div>
+          <div className="info-card">
+            <span className="info-icon">⏱️</span>
+            <div>
+              <strong>ETA: 30–60 seconds</strong>
+              <p>Once the server is awake, all future requests respond instantly. This only happens on first load!</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Progress Bar */}
+        <div className="loader-progress-wrap">
+          <div className="loader-progress-bar">
+            <div className="loader-progress-fill"></div>
+          </div>
+          <p className="loader-progress-label">Fetching movies from database...</p>
+        </div>
+
+        {/* Tech Stack Pills */}
+        <div className="loader-tech-stack">
+          {['React.js', 'Django REST', 'Gemini AI', 'Cosine Similarity', 'JWT Auth', 'OMDb API'].map((tech) => (
+            <span key={tech} className="tech-pill">{tech}</span>
+          ))}
+        </div>
+      </div>
+    );
   }
 
   return (
@@ -194,3 +258,4 @@ function Home() {
 }
 
 export default Home;
+
