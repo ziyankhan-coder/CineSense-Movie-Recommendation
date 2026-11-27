@@ -11,7 +11,7 @@ Netflix-style web app that recommends movies by mood and answers natural-languag
 - Trailers via YouTube Data API, posters and details via OMDb API
 
 ## Tech Stack
-React, Django REST Framework, Python, Pandas, [PostgreSQL ya MySQL, jo asli hai wahi], JWT, Axios
+React, Django REST Framework, Python, Pandas, MySQL, JWT, Axios
 
 ## Run locally
 1. Clone the repo
