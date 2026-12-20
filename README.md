@@ -130,3 +130,5 @@ The 4,812-film snapshot has limited recent releases and incomplete coverage of n
 ## Release checks
 
 Run CI and verify the frontend preview against a backend that serves `/api/v1/health/`. Use separate staging credentials to check live Google sign-in, Gemini and TMDB where configured. Confirm the production database backup before applying migrations.
+
+Vercel skips Git-triggered production frontend builds until `VITE_API_BASE_URL/api/v1/health/` returns a healthy V2 response. Preview builds continue while the backend is being prepared. Deploy the Django service first, verify its health endpoint, then redeploy the latest `main` frontend.
