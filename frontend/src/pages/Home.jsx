@@ -1,261 +1,134 @@
-import React, { useState, useEffect, useContext } from 'react';
-import axios from 'axios';
+import { ArrowDown, ArrowRight, ArrowUpRight, Film, Orbit, Search, Sparkles } from 'lucide-react';
+import * as m from 'motion/react-m';
+import { AnimatePresence, useScroll, useTransform } from 'motion/react';
+import { useRef, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import MovieCard from '../components/MovieCard';
-import TrailerModal from '../components/TrailerModal';
-import { AuthContext } from '../context/AuthContext';
+import EditorialCard from '../components/EditorialCard';
+import { Carousel, FilmSkeletons, Reveal, SectionHeading, State } from '../components/Shared';
+import { moods, prompts } from '../lib/content';
+import { useResource } from '../lib/useResource';
+import { useAuth } from '../context/contexts';
+import { guestKeys, readStorage } from '../lib/storage';
 
-// ----------------------------------------------------------------------
-// EXPLANATION FOR INTERVIEW:
-// - `useState`: Stores data inside this component (like the list of movies).
-// - `useEffect`: Runs code automatically when the page loads (like fetching data from our Django API).
-// - `axios`: A library used to make HTTP requests (GET/POST) to our backend.
-// ----------------------------------------------------------------------
+const interstellar = { movie_id: 157336, title: 'Interstellar', year: 2014, genres: ['Science Fiction', 'Adventure'],
+  backdrop: '/art/interstellar-1280.webp', backdrop_small: '/art/interstellar-768.webp' };
 
-function Home() {
-  const [movies, setMovies] = useState([]);
-  const [bollywood, setBollywood] = useState([]);
-  const [actionMovies, setActionMovies] = useState([]);
-  const [scifiMovies, setScifiMovies] = useState([]);
-  const [comedyMovies, setComedyMovies] = useState([]);
-  const [watchlist, setWatchlist] = useState([]);
-  
-  const [recommendations, setRecommendations] = useState([]);
-  const [selectedMovie, setSelectedMovie] = useState(null);
-  const [selectedTrailerMovie, setSelectedTrailerMovie] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const { user } = useContext(AuthContext);
-
-  // Fetch initial movies when page loads
-  useEffect(() => {
-    // Load Watchlist
-    if (user) {
-      axios.get(`${import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000'}/api/watchlist/`)
-        .then(res => setWatchlist(res.data))
-        .catch(err => console.error("Error fetching watchlist:", err));
-    } else {
-      const savedWatchlist = JSON.parse(localStorage.getItem('cinesense_watchlist')) || [];
-      setWatchlist(savedWatchlist);
-    }
-
-    // Fetch All Categories
-    Promise.all([
-      axios.get(`${import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000'}/api/movies/`),
-      axios.get(`${import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000'}/api/bollywood/`),
-      axios.get(`${import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000'}/api/action/`),
-      axios.get(`${import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000'}/api/scifi/`),
-      axios.get(`${import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000'}/api/comedy/`)
-    ]).then(([resMovies, resBolly, resAction, resScifi, resComedy]) => {
-      setMovies(resMovies.data);
-      setBollywood(resBolly.data);
-      setActionMovies(resAction.data);
-      setScifiMovies(resScifi.data);
-      setComedyMovies(resComedy.data);
-      setLoading(false);
-    }).catch(error => {
-      console.error("Error fetching data:", error);
-      setLoading(false);
-    });
-  }, [user]);
-
-  const toggleWatchlist = async (movie) => {
-    const isWatchlisted = watchlist.some(m => m.movie_id === movie.movie_id);
-    let updatedWatchlist;
-    
-    if (isWatchlisted) {
-      updatedWatchlist = watchlist.filter(m => m.movie_id !== movie.movie_id);
-    } else {
-      updatedWatchlist = [...watchlist, movie];
-    }
-    
-    // Optimistic UI update
-    setWatchlist(updatedWatchlist);
-    
-    if (user) {
-      // Sync with Backend
-      try {
-        await axios.post(`${import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000'}/api/watchlist/`, {
-          movie_id: movie.movie_id,
-          title: movie.title
-        });
-      } catch (err) {
-        console.error("Failed to sync watchlist with backend", err);
-      }
-    } else {
-      // Save locally
-      localStorage.setItem('cinesense_watchlist', JSON.stringify(updatedWatchlist));
-    }
-  };
-
-  // Fetch recommendations when a user clicks a movie
-  const handleMovieClick = (movie) => {
-    setSelectedMovie(movie);
-    setSelectedTrailerMovie(movie); // Opens the modal
-    setRecommendations([]); // clear old recommendations
-    
-    // Call our Django ML API
-    axios.get(`${import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000'}/api/recommend/?title=${movie.title}`)
-      .then(response => {
-        setRecommendations(response.data);
-      })
-      .catch(error => {
-        console.error("Error fetching recommendations:", error);
-      });
-  };
-
-  if (loading) {
-    return (
-      <div className="cinesense-loader">
-        {/* Animated Film Strip Header */}
-        <div className="loader-film-strip">
-          {['🎬','🎥','🍿','🎞️','⭐','🎭','🎬','🎥'].map((emoji, i) => (
-            <span key={i} className="film-emoji" style={{ animationDelay: `${i * 0.15}s` }}>{emoji}</span>
-          ))}
-        </div>
-
-        {/* Logo */}
-        <div className="loader-logo">Cine<span>Sense</span></div>
-        <p className="loader-tagline">AI-Powered Movie Recommendation System</p>
-
-        {/* Spinning Reel */}
-        <div className="loader-reel">
-          <div className="reel-ring ring1"></div>
-          <div className="reel-ring ring2"></div>
-          <div className="reel-ring ring3"></div>
-          <div className="reel-core">🎬</div>
-        </div>
-
-        {/* Main Status Message */}
-        <h2 className="loader-title">Waking Up the AI Engine...</h2>
-
-        {/* Info Cards */}
-        <div className="loader-info-cards">
-          <div className="info-card">
-            <span className="info-icon">☁️</span>
-            <div>
-              <strong>Free Cloud Hosting</strong>
-              <p>Backend runs on Render's free tier — it sleeps after 15 mins of inactivity to save resources.</p>
-            </div>
-          </div>
-          <div className="info-card">
-            <span className="info-icon">🧠</span>
-            <div>
-              <strong>Loading ML Model</strong>
-              <p>Our Cosine Similarity model is reading a 5,000+ movie dataset (CSV + Pickle files) into memory.</p>
-            </div>
-          </div>
-          <div className="info-card">
-            <span className="info-icon">⏱️</span>
-            <div>
-              <strong>ETA: 30–60 seconds</strong>
-              <p>Once the server is awake, all future requests respond instantly. This only happens on first load!</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Progress Bar */}
-        <div className="loader-progress-wrap">
-          <div className="loader-progress-bar">
-            <div className="loader-progress-fill"></div>
-          </div>
-          <p className="loader-progress-label">Fetching movies from database...</p>
-        </div>
-
-        {/* Tech Stack Pills */}
-        <div className="loader-tech-stack">
-          {['React.js', 'Django REST', 'Gemini AI', 'Cosine Similarity', 'JWT Auth', 'OMDb API'].map((tech) => (
-            <span key={tech} className="tech-pill">{tech}</span>
-          ))}
+function Hero({ features }) {
+  const [active, setActive] = useState(0);
+  const hero = useRef(null);
+  const { scrollYProgress } = useScroll({ target: hero, offset: ['start start', 'end start'] });
+  const drift = useTransform(scrollYProgress, [0, 1], ['0%', '9%']);
+  const items = features?.length ? features.filter(film => film.backdrop || film.movie_id === interstellar.movie_id) : [interstellar];
+  const movie = items[active] || interstellar;
+  const image = movie.movie_id === interstellar.movie_id ? interstellar : movie;
+  return <section ref={hero} className="hero" aria-labelledby="hero-heading">
+    <AnimatePresence initial={false}>
+      <m.div className="hero-picture" initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }} transition={{ duration: .5 }} key={movie.movie_id}>
+        <m.img style={{ y: drift }} src={image.backdrop_local || image.backdrop} alt="" decoding="async" fetchPriority="high"
+          srcSet={!image.backdrop_local && image.backdrop_small ? `${image.backdrop_small} 768w, ${image.backdrop} 1280w` : undefined}
+          sizes="100vw" width="1280" height="720" />
+      </m.div>
+    </AnimatePresence>
+    <div className="hero-shading" />
+    <div className="container hero-main">
+      <div className="hero-copy">
+        <p className="eyebrow hero-label"><span /> YOUR PERSONAL CINEMA INTELLIGENCE</p>
+        <h1 id="hero-heading">Every story starts<br />with a <em>feeling.</em></h1>
+        <p className="hero-description">Discover extraordinary stories through intelligent recommendations built around your unique cinematic taste.</p>
+        <div className="actions">
+          <Link className="btn primary" to="/discover">Explore films <ArrowRight size={18} /></Link>
+          <Link className="btn glass" to="/ai-concierge"><Sparkles size={16} /> Discover with AI</Link>
         </div>
       </div>
-    );
-  }
-
-  return (
-    <div>
-      <section className="hero">
-        <h1>Welcome to CineSense</h1>
-        <p>Your personal AI-powered movie recommendation engine. Click on any movie below to find similar titles using our Machine Learning model.</p>
-      </section>
-
-      {/* Show Recommendations if a movie was clicked */}
-      {selectedMovie && (
-        <div style={{ backgroundColor: '#2a2b30', paddingBottom: '2rem' }}>
-          <h2 className="section-title" style={{ color: 'var(--primary)' }}>
-            Because you liked "{selectedMovie.title}"
-          </h2>
-          <div className="movie-grid">
-            {recommendations.length > 0 ? (
-              recommendations.map((rec) => (
-                <MovieCard key={rec.movie_id} movie={rec} onClick={handleMovieClick} isWatchlisted={watchlist.some(m => m.movie_id === rec.movie_id)} onToggleWatchlist={toggleWatchlist} />
-              ))
-            ) : (
-              <p style={{ marginLeft: '4rem' }}>Calculating AI Recommendations...</p>
-            )}
-          </div>
-        </div>
-      )}
-
-      {/* Show Watchlist */}
-      {watchlist.length > 0 && (
-        <>
-          <h2 className="section-title">My Watchlist 📌</h2>
-          <div className="movie-grid">
-            {watchlist.map((movie) => (
-              <MovieCard key={movie.movie_id} movie={movie} onClick={handleMovieClick} isWatchlisted={true} onToggleWatchlist={toggleWatchlist} />
-            ))}
-          </div>
-        </>
-      )}
-
-      {/* Show Trending Movies */}
-      <h2 className="section-title" style={{ marginTop: '2rem' }}>Trending Now</h2>
-      <div className="movie-grid">
-        {movies.map((movie) => (
-          <MovieCard key={movie.movie_id} movie={movie} onClick={handleMovieClick} isWatchlisted={watchlist.some(m => m.movie_id === movie.movie_id)} onToggleWatchlist={toggleWatchlist} />
-        ))}
+      <div className="hero-feature">
+        <div className="feature-index"><Film size={15} /> Featured film</div>
+        <Link to={`/movie/${movie.movie_id}`}>{movie.title} <ArrowUpRight size={17} /></Link>
+        <small>{[movie.year, movie.genres?.[0]].filter(Boolean).join(' · ')}</small>
+        {items.length > 1 && <div className="hero-selector" aria-label="Featured films">
+          {items.map((film, i) => <button key={film.movie_id} onClick={() => setActive(i)} aria-label={`Feature ${film.title}`}
+            aria-pressed={active === i}><span /></button>)}
+        </div>}
       </div>
-
-      {/* Show Bollywood Hits */}
-      <h2 className="section-title" style={{ marginTop: '2rem' }}>Bollywood Hits 🇮🇳</h2>
-      <div className="movie-grid">
-        {bollywood.map((movie) => (
-          <MovieCard key={movie.movie_id} movie={movie} onClick={handleMovieClick} isWatchlisted={watchlist.some(m => m.movie_id === movie.movie_id)} onToggleWatchlist={toggleWatchlist} />
-        ))}
-      </div>
-
-      {/* Show Action Blockbusters */}
-      <h2 className="section-title" style={{ marginTop: '2rem' }}>Action Blockbusters 💥</h2>
-      <div className="movie-grid">
-        {actionMovies.map((movie) => (
-          <MovieCard key={movie.movie_id} movie={movie} onClick={handleMovieClick} isWatchlisted={watchlist.some(m => m.movie_id === movie.movie_id)} onToggleWatchlist={toggleWatchlist} />
-        ))}
-      </div>
-
-      {/* Show Sci-Fi Adventures */}
-      <h2 className="section-title" style={{ marginTop: '2rem' }}>Sci-Fi Adventures 🛸</h2>
-      <div className="movie-grid">
-        {scifiMovies.map((movie) => (
-          <MovieCard key={movie.movie_id} movie={movie} onClick={handleMovieClick} isWatchlisted={watchlist.some(m => m.movie_id === movie.movie_id)} onToggleWatchlist={toggleWatchlist} />
-        ))}
-      </div>
-
-      {/* Show Comedy Hits */}
-      <h2 className="section-title" style={{ marginTop: '2rem' }}>Comedy Hits 😂</h2>
-      <div className="movie-grid">
-        {comedyMovies.map((movie) => (
-          <MovieCard key={movie.movie_id} movie={movie} onClick={handleMovieClick} isWatchlisted={watchlist.some(m => m.movie_id === movie.movie_id)} onToggleWatchlist={toggleWatchlist} />
-        ))}
-      </div>
-      
-      {selectedTrailerMovie && (
-        <TrailerModal 
-          movie={selectedTrailerMovie} 
-          onClose={() => setSelectedTrailerMovie(null)} 
-        />
-      )}
     </div>
-  );
+    <a href="#search" className="scroll-cue" aria-label="Scroll to cinema search"><ArrowDown size={17} /></a>
+  </section>;
 }
 
-export default Home;
+export default function Home() {
+  const { user } = useAuth();
+  const feature = useResource('/movies/featured/');
+  const popular = useResource('/movies/trending/');
+  const editorial = useResource('/editorial/');
+  const picks = useResource(user ? '/recommendations/personalized/' : null);
+  const guestProfile = readStorage(guestKeys.preferences, {});
+  const [query, setQuery] = useState('');
+  const navigate = useNavigate();
+  function begin(text) {
+    if (text.trim()) navigate(`/ai-concierge?${new URLSearchParams({ q: text.trim() })}`);
+  }
 
+  return <>
+    <Hero features={feature.data?.results} />
+    <section id="search" className="container home-search">
+      <Reveal className="search-panel">
+        <div className="search-copy"><p className="eyebrow violet"><Sparkles size={13} /> AI DISCOVERY</p>
+          <h2>What are you in the mood for?</h2></div>
+        <div className="search-interaction">
+          <form className="cinema-search" onSubmit={e => { e.preventDefault(); begin(query); }}>
+            <Search size={20} /><input aria-label="Describe the movie you want" value={query}
+              maxLength={500} onChange={e => setQuery(e.target.value)} placeholder="A mind-bending sci-fi movie with an emotional ending…" />
+            <button className="btn primary" type="submit" aria-label="Search with AI"><ArrowRight size={18} /></button>
+          </form>
+          <div className="chips prompt-chips">{prompts.slice(1).map(prompt => <button className="chip" type="button" key={prompt} onClick={() => begin(prompt)}>{prompt}</button>)}</div>
+        </div>
+      </Reveal>
+    </section>
+    <section className="container content-section">
+      <SectionHeading label="THE FILM SHELF" title={popular.data?.source === 'trending' ? 'Trending now' : 'Popular in the catalog'}
+        to="/discover?sort=popularity" action="Browse films" />
+      {popular.pending ? <FilmSkeletons /> : <State error={popular.error} retry={popular.refresh}>
+        {popular.data && <Carousel label="popular films">{popular.data.results.slice(0, 12).map(movie => <MovieCard key={movie.movie_id} movie={movie} />)}</Carousel>}
+      </State>}
+    </section>
+    <section className="container content-section moods-section">
+      <Reveal><SectionHeading label="FOLLOW A FEELING" title="Discover by mood" /></Reveal>
+      <div className="mood-grid">{moods.map(([id, name, icon]) => <Link key={id}
+        className="mood-card" to={`/discover?mood=${id}`}><span aria-hidden="true">{icon}</span><strong>{name}</strong><ArrowUpRight size={14} /></Link>)}</div>
+    </section>
+    <section className="container content-section">
+      <SectionHeading label="TAILORED TO YOU" title={picks.data?.source === 'personalized' ? 'Recommended for you' : 'Find films for your taste'}
+        to="/cinema-dna" action="Cinema DNA" />
+      <State pending={picks.pending} error={picks.error} retry={picks.refresh}>
+        {picks.data?.source === 'personalized'
+          ? <Carousel label="your recommendations">{picks.data.results.map(movie => <MovieCard key={movie.movie_id} movie={movie} showReasons />)}</Carousel>
+          : <div className="section-note"><p>{Object.keys(guestProfile || {}).length > 0 && !user
+            ? 'Open your guest taste profile to see recommendations based on your picks.'
+            : 'Choose a few favorite films and genres to start a recommendation list.'}</p>
+          <Link className="text-link" to="/cinema-dna">Open Cinema DNA <ArrowRight size={16} /></Link></div>}
+      </State>
+    </section>
+    <section className="container content-section">
+      <Reveal><SectionHeading label="THE EDITORIAL" title="Curated collections" to="/collections" action="All collections" /></Reveal>
+      <State pending={editorial.pending} error={editorial.error} retry={editorial.refresh}>
+        {editorial.data && <div className="editorial-grid">{editorial.data.results.slice(0, 3).map(collection =>
+          <EditorialCard key={collection.slug} collection={collection} />)}</div>}
+      </State>
+    </section>
+    <section className="container content-section home-features">
+      <Reveal className="feature-panel">
+        <Orbit className="feature-icon" aria-hidden size={73} strokeWidth={.7} />
+        <p className="eyebrow gold">CINEMA DNA</p><h2>See how you watch.</h2>
+        <p>Map your favorite genres, languages and themes, then see how your watchlist and ratings shape future recommendations.</p>
+        <Link className="btn outline" to="/cinema-dna">Build your taste profile <ArrowRight size={16} /></Link>
+      </Reveal>
+      <Reveal className="feature-panel concierge-feature">
+        <Sparkles className="feature-icon" aria-hidden size={73} strokeWidth={.7} />
+        <p className="eyebrow violet">AI CONCIERGE</p><h2>Ask for your next film.</h2>
+        <button type="button" className="example-chat" onClick={() => begin(prompts[2])}>“{prompts[2]}” <ArrowUpRight size={15} /></button>
+        <Link className="text-link" to="/ai-concierge">Open the Concierge <ArrowRight size={16} /></Link>
+      </Reveal>
+    </section>
+  </>;
+}

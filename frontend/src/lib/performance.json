@@ -1,0 +1,14 @@
+[
+  {
+    "profile": "Mobile",
+    "performance": 97,
+    "accessibility": 100,
+    "lcp_seconds": 2.41
+  },
+  {
+    "profile": "Desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "lcp_seconds": 0.63
+  }
+]
