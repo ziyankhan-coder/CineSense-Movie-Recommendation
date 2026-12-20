@@ -1,5 +1,5 @@
 // Vercel uses exit 0 to skip a deployment and exit 1 to continue the build.
-if (process.env.VERCEL_ENV !== 'production') {
+if (['preview', 'development'].includes(process.env.VERCEL_ENV)) {
   process.exit(1);
 }
 
