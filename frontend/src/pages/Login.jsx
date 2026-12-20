@@ -1,126 +1,64 @@
-import React, { useState, useContext } from 'react';
-import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import { useState } from 'react';
 import { GoogleLogin } from '@react-oauth/google';
-import { AuthContext } from '../context/AuthContext';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/contexts';
+import { api } from '../lib/api';
 
-function Login() {
-    const [isLogin, setIsLogin] = useState(true);
-    const [formData, setFormData] = useState({ username: '', email: '', password: '' });
-    const [error, setError] = useState('');
-    const [loading, setLoading] = useState(false);
-    const { login } = useContext(AuthContext);
-    const navigate = useNavigate();
+export default function Login() {
+  const [register, setRegister] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
+  const { user, login, loading } = useAuth();
+  const navigate = useNavigate();
+  async function submit(event) {
+    event.preventDefault();
+    const values = Object.fromEntries(new FormData(event.currentTarget));
+    setBusy(true);
+    setError('');
+    setNotice('');
+    try {
+      if (register) {
+        await api('/session/register/', { method: 'POST', body: values, useAccess: false });
+        setRegister(false);
+        setNotice('Account created. Sign in with your new credentials.');
+      } else {
+        await login('login', values);
+        navigate('/library');
+      }
+    } catch (problem) { setError(problem.message); }
+    finally { setBusy(false); }
+  }
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-        setError('');
-        setLoading(true);
-        
-        try {
-            if (isLogin) {
-                const res = await axios.post(`${import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000'}/api/login/`, {
-                    username: formData.username.trim(),
-                    password: formData.password
-                });
-                login(res.data);
-                navigate('/');
-            } else {
-                await axios.post(`${import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000'}/api/register/`, {
-                    username: formData.username.trim(),
-                    email: formData.email.trim(),
-                    password: formData.password
-                });
-                setIsLogin(true); // Switch to login after successful register
-                setError('Registration successful! Please login.');
-            }
-        } catch (err) {
-            setError(err.response?.data?.error || 'An error occurred. Please try again.');
-        } finally {
-            setLoading(false);
-        }
-    };
+  async function google(credential) {
+    setBusy(true);
+    setError('');
+    try {
+      await login('google', { token: credential });
+      navigate('/library');
+    } catch (problem) { setError(problem.message); }
+    finally { setBusy(false); }
+  }
 
-    const handleGoogleSuccess = async (credentialResponse) => {
-        try {
-            setLoading(true);
-            setError('');
-            const res = await axios.post(`${import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000'}/api/google-login/`, {
-                token: credentialResponse.credential
-            });
-            login(res.data);
-            navigate('/');
-        } catch (err) {
-            setError(err.response?.data?.error || 'Google login failed. Please try again.');
-        } finally {
-            setLoading(false);
-        }
-    };
-
-    return (
-        <div className="auth-container" style={{ maxWidth: '400px', margin: '4rem auto', textAlign: 'center', backgroundColor: '#1e1f24', padding: '2rem', borderRadius: '12px' }}>
-            <h2 style={{ color: 'var(--primary)', marginBottom: '1.5rem' }}>{isLogin ? 'Welcome Back' : 'Create Account'}</h2>
-            
-            {error && <div style={{ color: '#ff4c4c', marginBottom: '1rem', padding: '10px', backgroundColor: 'rgba(255, 76, 76, 0.1)', borderRadius: '4px' }}>{error}</div>}
-            
-            <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '1.5rem' }}>
-                <input 
-                    type="text" 
-                    placeholder="Username" 
-                    className="search-input"
-                    style={{ borderRadius: '8px' }}
-                    value={formData.username} 
-                    onChange={e => setFormData({...formData, username: e.target.value})} 
-                    required 
-                />
-                
-                {!isLogin && (
-                    <input 
-                        type="email" 
-                        placeholder="Email" 
-                        className="search-input"
-                        style={{ borderRadius: '8px' }}
-                        value={formData.email} 
-                        onChange={e => setFormData({...formData, email: e.target.value})} 
-                        required 
-                    />
-                )}
-                
-                <input 
-                    type="password" 
-                    placeholder="Password" 
-                    className="search-input"
-                    style={{ borderRadius: '8px' }}
-                    value={formData.password} 
-                    onChange={e => setFormData({...formData, password: e.target.value})} 
-                    required 
-                />
-                
-                <button type="submit" className="search-button" style={{ borderRadius: '8px', padding: '12px' }} disabled={loading}>
-                    {loading ? 'Please wait...' : (isLogin ? 'Login' : 'Sign Up')}
-                </button>
-            </form>
-            
-            <div style={{ margin: '1.5rem 0', color: 'var(--text-muted)' }}>OR</div>
-            
-            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1.5rem' }}>
-                <GoogleLogin
-                    onSuccess={handleGoogleSuccess}
-                    onError={() => setError('Google Login Failed')}
-                />
-            </div>
-            
-            <p style={{ color: 'var(--text-muted)' }}>
-                {isLogin ? "Don't have an account? " : "Already have an account? "}
-                <span 
-                    style={{ color: 'var(--primary)', cursor: 'pointer' }}
-                    onClick={() => { setIsLogin(!isLogin); setError(''); }}
-                >
-                    {isLogin ? 'Sign Up' : 'Login'}
-                </span>
-            </p>
-        </div>
-    );
+  return <div className="container page auth-page">
+    <div className="page-heading"><p className="eyebrow violet">YOUR CINESENSE ACCOUNT</p>
+      <h1>{register ? <>Create an <em>account.</em></> : <>Sign <em>in.</em></>}</h1>
+      <p>Save your watchlist, reviews and Cinema DNA across devices.</p></div>
+    {user ? <p>You’re signed in. <Link className="text-link" to="/library">Open My Library</Link></p> : <div className="auth-panel">
+      {error && <p className="error" role="alert">{error}</p>}
+      {notice && <p role="status">{notice}</p>}
+      <form onSubmit={submit}>
+        <label>Username<input name="username" maxLength={register ? 150 : 254} autoComplete="username" required /></label>
+        {register && <label>Email<input name="email" type="email" maxLength={254} autoComplete="email" required /></label>}
+        <label>Password<input name="password" type="password" minLength={register ? 8 : 1} maxLength={128}
+          autoComplete={register ? 'new-password' : 'current-password'} required /></label>
+        <button className="btn primary" disabled={busy || loading} type="submit">{busy ? 'Working…' : register ? 'Create account' : 'Sign in'}</button>
+      </form>
+      {import.meta.env.VITE_GOOGLE_CLIENT_ID && <GoogleLogin theme="filled_black"
+        onSuccess={value => google(value.credential)} onError={() => setError('Google sign-in was interrupted. Try again.')} />}
+      <button className="text-link" type="button" onClick={() => { setRegister(value => !value); setError(''); setNotice(''); }}>
+        {register ? 'Already registered? Sign in' : 'Create an account'}</button>
+      <Link className="text-link" to="/discover">Continue as guest</Link>
+    </div>}
+  </div>;
 }
-
-export default Login;

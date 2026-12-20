@@ -1,59 +1,27 @@
-import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import { Bookmark, Heart, Star, ArrowUpRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { useLibrary } from '../context/contexts';
+import { Artwork } from './Shared';
 
-// ----------------------------------------------------------------------
-// EXPLANATION FOR INTERVIEW:
-// We use 'useEffect' to fetch the poster from OMDB API automatically 
-// when the movie card loads. This connects our App to the outside world!
-// ----------------------------------------------------------------------
-
-function MovieCard({ movie, onClick, isWatchlisted, onToggleWatchlist }) {
-  const [posterUrl, setPosterUrl] = useState(null);
-
-  useEffect(() => {
-    // We use environment variables for best practice, but provide a robust set of free public keys as fallbacks
-    // so that recruiters testing the app don't experience missing posters if the first key hits the 1000 requests/day limit.
-    const fallbackKeys = ['a9118a3a', '8265bd16', '38503190'];
-    const OMDB_API_KEY = import.meta.env.VITE_OMDB_API_KEY || fallbackKeys[0];  
-    
-    // Encode title so spaces become %20 for the URL
-    const title = encodeURIComponent(movie.title);
-    
-    axios.get(`https://www.omdbapi.com/?t=${title}&apikey=${OMDB_API_KEY}`)
-      .then(response => {
-        if (response.data && response.data.Poster && response.data.Poster !== "N/A") {
-          setPosterUrl(response.data.Poster);
-        }
-      })
-      .catch(err => console.error("Error fetching poster:", err));
-  }, [movie.title]);
-
-  return (
-    <div className="movie-card">
-      <div className="movie-poster" onClick={() => onClick(movie)} style={posterUrl ? { backgroundImage: `url(${posterUrl})`, backgroundSize: 'cover', backgroundPosition: 'center' } : {}}>
-        {!posterUrl && "🎬"}
-      </div>
-      <div className="movie-info">
-        <h3 className="movie-title" onClick={() => onClick(movie)}>{movie.title}</h3>
-        {movie.match_score && (
-          <p className="movie-score">Mood Match Score: {movie.match_score}</p>
-        )}
-        
-        {/* Watchlist Button */}
-        {onToggleWatchlist && (
-          <button 
-            className={`watchlist-btn ${isWatchlisted ? 'active' : ''}`}
-            onClick={(e) => {
-              e.stopPropagation();
-              onToggleWatchlist(movie);
-            }}
-          >
-            {isWatchlisted ? '✓ In Watchlist' : '+ Add to Watchlist'}
-          </button>
-        )}
-      </div>
+export default function MovieCard({ movie, showReasons = false }) {
+  const { saved, change, syncing } = useLibrary();
+  const id = movie.movie_id;
+  return <article className="movie-card">
+    <div className="poster">
+      {movie.unavailable ? <Artwork movie={movie} /> : <Link className="poster-link" to={`/movie/${id}`} aria-label={`Explore ${movie.title}`}>
+        <Artwork movie={movie} />
+        <span className="quick-detail"><ArrowUpRight size={17} /></span>
+      </Link>}
+      {movie.rating != null && <span className="rating" title="TMDB user rating"><Star size={12} fill="currentColor" /> {movie.rating.toFixed(1)}</span>}
+      {!movie.unavailable && <div className="card-actions">
+        <button className="poster-action" aria-pressed={saved('watchlist', id)} disabled={syncing}
+          aria-label={`Watchlist for ${movie.title}`} onClick={() => change(movie, 'watchlist')}><Bookmark size={17} /></button>
+        <button className="poster-action" aria-pressed={saved('favorite', id)} disabled={syncing}
+          aria-label={`Favorite ${movie.title}`} onClick={() => change(movie, 'favorite')}><Heart size={16} /></button>
+      </div>}
     </div>
-  );
+    <h3>{movie.unavailable ? movie.title : <Link to={`/movie/${id}`}>{movie.title}</Link>}</h3>
+    <p className="movie-meta">{[movie.year, movie.genres?.[0]].filter(Boolean).join(' · ') || (movie.unavailable ? 'Unavailable in current catalog' : 'Film')}</p>
+    {showReasons && movie.reasons?.length > 0 && <p className="reason">{movie.reasons[0]}</p>}
+  </article>;
 }
-
-export default MovieCard;

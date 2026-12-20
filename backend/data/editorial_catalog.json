@@ -1,0 +1,339 @@
+[
+  {
+    "movie_id": 533991,
+    "title": "Stree",
+    "original_title": "Stree",
+    "release_date": "2018-08-31",
+    "year": 2018,
+    "runtime": 128,
+    "language": "hi",
+    "genres": [
+      "Horror",
+      "Comedy"
+    ],
+    "keywords": [
+      "ghost",
+      "small town"
+    ],
+    "cast": [
+      "Shraddha Kapoor",
+      "Rajkummar Rao",
+      "Aparshakti Khurana",
+      "Abhishek Banerjee",
+      "Flora Saini",
+      "Atul Srivastava"
+    ],
+    "directors": [
+      "Amar Kaushik"
+    ],
+    "overview": "A small-town tailor and his friends investigate a legend about a spirit that takes men at night.",
+    "tagline": "",
+    "rating": 7.02,
+    "vote_count": 226,
+    "source_url": "https://www.themoviedb.org/movie/533991",
+    "poster_path": "/euhgW6hpDYw7nxFDjqHn0eKvQPX.jpg",
+    "backdrop_path": "/4qgK44Ee1iRXTRp6w9LvMz76LJw.jpg",
+    "poster_local": "/art/533991-poster.webp",
+    "backdrop_local": "/art/533991-backdrop.webp"
+  },
+  {
+    "movie_id": 547654,
+    "title": "Badhaai Ho",
+    "original_title": "Badhaai Ho",
+    "release_date": "2018-10-19",
+    "year": 2018,
+    "runtime": 125,
+    "language": "hi",
+    "genres": [
+      "Comedy",
+      "Romance",
+      "Drama"
+    ],
+    "keywords": [
+      "family",
+      "pregnancy"
+    ],
+    "cast": [
+      "Ayushmann Khurrana",
+      "Neena Gupta",
+      "Gajraj Rao",
+      "Sanya Malhotra",
+      "Surekha Sikri",
+      "Sheeba Chaddha"
+    ],
+    "directors": [
+      "Amit Sharma"
+    ],
+    "overview": "A young man reacts to an unexpected pregnancy in his family and learns to deal with the town gossip.",
+    "tagline": "",
+    "rating": 7.295,
+    "vote_count": 195,
+    "source_url": "https://www.themoviedb.org/movie/547654",
+    "poster_path": "/1RCzZkjxnL9MiAOP4oQQm63Ku0p.jpg",
+    "backdrop_path": "/wFOgP3PX907fhfVpeP3YItmPQtS.jpg",
+    "poster_local": "/art/547654-poster.webp",
+    "backdrop_local": "/art/547654-backdrop.webp"
+  },
+  {
+    "movie_id": 467106,
+    "title": "Bareilly Ki Barfi",
+    "original_title": "Bareilly Ki Barfi",
+    "release_date": "2017-08-17",
+    "year": 2017,
+    "runtime": 123,
+    "language": "hi",
+    "genres": [
+      "Comedy",
+      "Romance"
+    ],
+    "keywords": [
+      "romance",
+      "small town"
+    ],
+    "cast": [
+      "Kriti Sanon",
+      "Ayushmann Khurrana",
+      "Rajkummar Rao",
+      "Rohit Choudhary",
+      "Pankaj Tripathi",
+      "Seema Pahwa"
+    ],
+    "directors": [
+      "Ashwiny Iyer Tiwari"
+    ],
+    "overview": "A woman in Bareilly looks for the author of a book that reflects her own ambitions.",
+    "tagline": "",
+    "rating": 6.922,
+    "vote_count": 211,
+    "source_url": "https://www.themoviedb.org/movie/467106",
+    "poster_path": "/1XN3TiUuZW6buP5E0VgyVn81qtX.jpg",
+    "backdrop_path": "/mthx2fkTwfphd93nsuwJ7Efx09K.jpg",
+    "poster_local": "/art/467106-poster.webp",
+    "backdrop_local": "/art/467106-backdrop.webp"
+  },
+  {
+    "movie_id": 456570,
+    "title": "Hindi Medium",
+    "original_title": "Hindi Medium",
+    "release_date": "2017-05-19",
+    "year": 2017,
+    "runtime": 132,
+    "language": "hi",
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "keywords": [
+      "education",
+      "social class"
+    ],
+    "cast": [
+      "Irrfan Khan",
+      "Saba Qamar",
+      "Sanjana Sanghi",
+      "Deepak Dobriyal",
+      "Mallika Dua",
+      "Tillotama Shome"
+    ],
+    "directors": [
+      "Saket Chaudhary"
+    ],
+    "overview": "Two parents try to get their daughter into an English-medium school in Delhi.",
+    "tagline": "",
+    "rating": 7.423,
+    "vote_count": 228,
+    "source_url": "https://www.themoviedb.org/movie/456570",
+    "poster_path": "/laYowJmKFM0HjKGuTwUSSPo4Xci.jpg",
+    "backdrop_path": "/aSjOJMrQYz3EC5e7JzfGxy2Yhuh.jpg",
+    "poster_local": "/art/456570-poster.webp",
+    "backdrop_local": "/art/456570-backdrop.webp"
+  },
+  {
+    "movie_id": 596650,
+    "title": "Chhichhore",
+    "original_title": "Chhichhore",
+    "release_date": "2019-09-05",
+    "year": 2019,
+    "runtime": 146,
+    "language": "hi",
+    "genres": [
+      "Romance",
+      "Comedy",
+      "Drama"
+    ],
+    "keywords": [
+      "college",
+      "friendship"
+    ],
+    "cast": [
+      "Sushant Singh Rajput",
+      "Shraddha Kapoor",
+      "Tahir Raj Bhasin",
+      "Varun Sharma",
+      "Naveen Polishetty",
+      "Tushar Pandey"
+    ],
+    "directors": [
+      "Nitesh Tiwari"
+    ],
+    "overview": "A father recalls his college friendships while helping his son face a setback.",
+    "tagline": "",
+    "rating": 7.693,
+    "vote_count": 212,
+    "source_url": "https://www.themoviedb.org/movie/596650",
+    "poster_path": "/56snL7jpuKS80WBSXJCg59XdvM3.jpg",
+    "backdrop_path": "/32RgjX5oniUvL9UpU8TiYlmaydC.jpg",
+    "poster_local": "/art/596650-poster.webp",
+    "backdrop_local": "/art/596650-backdrop.webp"
+  },
+  {
+    "movie_id": 585062,
+    "title": "Luka Chuppi",
+    "original_title": "Luka Chuppi",
+    "release_date": "2019-03-01",
+    "year": 2019,
+    "runtime": 126,
+    "language": "hi",
+    "genres": [
+      "Comedy",
+      "Romance"
+    ],
+    "keywords": [
+      "romance",
+      "family"
+    ],
+    "cast": [
+      "Kartik Aaryan",
+      "Kriti Sanon",
+      "Vinay Pathak",
+      "Pankaj Tripathi",
+      "Aparshakti Khurana",
+      "Vishwanath Chatterjee"
+    ],
+    "directors": [
+      "Laxman Utekar"
+    ],
+    "overview": "A couple puts their relationship to the test while navigating family expectations.",
+    "tagline": "",
+    "rating": 5.944,
+    "vote_count": 108,
+    "source_url": "https://www.themoviedb.org/movie/585062",
+    "poster_path": "/ozCWKIQisOfWFgJDLMggIeEFTLE.jpg",
+    "backdrop_path": "/tEzYuclclzIVeurJHkTeEBvmOp8.jpg",
+    "poster_local": "/art/585062-poster.webp",
+    "backdrop_local": "/art/585062-backdrop.webp"
+  },
+  {
+    "movie_id": 915831,
+    "title": "Monica, O My Darling",
+    "original_title": "Monica, O My Darling",
+    "release_date": "2022-11-11",
+    "year": 2022,
+    "runtime": 129,
+    "language": "hi",
+    "genres": [
+      "Crime",
+      "Comedy",
+      "Drama",
+      "Mystery",
+      "Thriller"
+    ],
+    "keywords": [
+      "black comedy",
+      "crime"
+    ],
+    "cast": [
+      "Rajkummar Rao",
+      "Huma Qureshi",
+      "Radhika Apte",
+      "Sikandar Kher",
+      "Bagavathi Perumal",
+      "Akansha Ranjan Kapoor"
+    ],
+    "directors": [
+      "Vasan Bala"
+    ],
+    "overview": "A robotics expert gets caught up in a criminal scheme with his coworkers.",
+    "tagline": "",
+    "rating": 7.112,
+    "vote_count": 125,
+    "source_url": "https://www.themoviedb.org/movie/915831",
+    "poster_path": "/4GvYW5pQPSw4gxSLBnOkXF2bZbf.jpg",
+    "backdrop_path": "/szov0Tr05mP7rKHlG2VYyWh33wx.jpg",
+    "poster_local": "/art/915831-poster.webp",
+    "backdrop_local": "/art/915831-backdrop.webp"
+  },
+  {
+    "movie_id": 801526,
+    "title": "Darlings",
+    "original_title": "Darlings",
+    "release_date": "2022-08-05",
+    "year": 2022,
+    "runtime": 134,
+    "language": "hi",
+    "genres": [
+      "Comedy"
+    ],
+    "keywords": [
+      "black comedy",
+      "family"
+    ],
+    "cast": [
+      "Alia Bhatt",
+      "Shefali Shah",
+      "Vijay Varma",
+      "Roshan Mathew",
+      "Rajesh Sharma",
+      "Vijay Maurya"
+    ],
+    "directors": [
+      "Jasmeet K Reen"
+    ],
+    "overview": "A woman enlists her mother’s help as she decides how to escape an abusive marriage.",
+    "tagline": "",
+    "rating": 6.932,
+    "vote_count": 88,
+    "source_url": "https://www.themoviedb.org/movie/801526",
+    "poster_path": "/lyA7kXCIAG17hVuvFOxlMmmv31A.jpg",
+    "backdrop_path": "/uBDbyoufp7TGaDDVTHOCxl3dz8p.jpg",
+    "poster_local": "/art/801526-poster.webp",
+    "backdrop_local": "/art/801526-backdrop.webp"
+  },
+  {
+    "movie_id": 946025,
+    "title": "Kathal",
+    "original_title": "Kathal",
+    "release_date": "2023-05-19",
+    "year": 2023,
+    "runtime": 115,
+    "language": "hi",
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "keywords": [
+      "investigation",
+      "satire"
+    ],
+    "cast": [
+      "Sanya Malhotra",
+      "Anant Joshi",
+      "Vijay Raaz",
+      "Rajpal Yadav",
+      "Neha Saraf",
+      "Govind Pandey"
+    ],
+    "directors": [
+      "Yashowardhan Mishra"
+    ],
+    "overview": "A police officer investigates the theft of valuable jackfruits from a politician’s garden.",
+    "tagline": "",
+    "rating": 6.31,
+    "vote_count": 58,
+    "source_url": "https://www.themoviedb.org/movie/946025",
+    "poster_path": "/yzVMUMN3tkLXdGbLHbOJ6sfXYI.jpg",
+    "backdrop_path": "/ysChlwbKSeTrvqPZhbFYvN28pcy.jpg",
+    "poster_local": "/art/946025-poster.webp",
+    "backdrop_local": "/art/946025-backdrop.webp"
+  }
+]

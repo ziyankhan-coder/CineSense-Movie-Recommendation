@@ -9,3 +9,8 @@ frontend/dist/
 frontend/.env
 .env
 .DS_Store
+
+.venv/
+staticfiles/
+frontend/test-results/
+frontend/playwright-report/
