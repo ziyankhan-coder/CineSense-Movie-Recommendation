@@ -2,10 +2,11 @@ import { expect, test } from '@playwright/test';
 
 test('guest searches, explores and saves a film across navigation', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: /Every story starts/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Find your next favorite film.' })).toBeVisible();
   await page.getByRole('button', { name: 'Open movie search' }).click();
-  await page.getByRole('textbox', { name: 'Movie title' }).fill('Interstelar');
-  await page.getByRole('button', { name: 'Search', exact: true }).click();
+  const search = page.getByRole('dialog', { name: 'Search films' });
+  await search.getByRole('textbox', { name: 'Movie title' }).fill('Interstelar');
+  await search.getByRole('button', { name: 'Search', exact: true }).click();
   await expect(page).toHaveURL(/q=Interstelar/);
   await page.getByRole('link', { name: 'Explore Interstellar' }).first().click();
   await expect(page.getByRole('heading', { name: 'Interstellar', exact: true })).toBeVisible();
@@ -107,7 +108,7 @@ test('guest Cinema DNA choices generate real film recommendations', async ({ pag
 test('catalog outage shows a useful shell and a retry action', async ({ page }) => {
   await page.route('**/api/v1/movies/trending/', route => route.fulfill({ status: 503, json: { detail: 'Catalog temporarily unavailable.' } }));
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: /Every story starts/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Find your next favorite film.' })).toBeVisible();
   await expect(page.getByText('Catalog temporarily unavailable.').first()).toBeVisible();
   await page.unroute('**/api/v1/movies/trending/');
   await page.getByRole('button', { name: 'Try again' }).first().click();
@@ -115,11 +116,32 @@ test('catalog outage shows a useful shell and a retry action', async ({ page }) 
   await expect(page.locator('.carousel .movie-card').first()).toBeVisible();
 });
 
-for (const width of [360, 390, 768, 1024, 1440]) {
+test('mobile title search and project walkthrough work without an account', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const search = page.getByRole('search', { name: 'Find a film' });
+  await search.getByRole('searchbox', { name: 'Search for a movie' }).fill('Interstellar');
+  await search.getByRole('button', { name: 'Search', exact: true }).click();
+  await expect(page).toHaveURL(/\/discover\?q=Interstellar/);
+  await expect(page.getByRole('link', { name: 'Explore Interstellar' }).first()).toBeVisible();
+
+  await page.getByRole('button', { name: 'Open navigation' }).click();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('button', { name: 'Open navigation' })).toBeFocused();
+  await page.getByRole('button', { name: 'Open navigation' }).click();
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Project overview' }).click();
+  await expect(page.getByRole('heading', { name: 'How CineSense works.' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  await page.getByRole('link', { name: /Explore Interstellar/ }).click();
+  await expect(page.getByRole('heading', { name: 'Interstellar', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Play trailer', exact: true })).toBeVisible();
+});
+
+for (const width of [320, 390, 768, 850, 1024, 1440]) {
   test(`homepage fits ${width}px and navigation is usable`, async ({ page }) => {
     await page.setViewportSize({ width, height: 860 });
     await page.goto('/');
-    await expect(page.getByRole('heading', { name: /Every story starts/ })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Find your next favorite film.' })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     if (width <= 540) {
       const actions = await page.locator('.hero-copy .actions').boundingBox();
