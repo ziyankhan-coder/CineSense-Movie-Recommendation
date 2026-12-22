@@ -68,7 +68,7 @@ export default function Discover() {
   const filterComponent = <MovieFilters options={filterOptions.data || {}} params={params} update={update} clear={clear} />;
   return <div className="container page">
     <div className="page-heading">
-      <p className="eyebrow violet">THE CINESENSE CATALOG</p>
+      <p className="eyebrow violet">Movie catalog</p>
       <h1>Discover <em>films.</em></h1>
       <p>Search by title or narrow the catalog by year, genre, language and runtime.</p>
     </div>
@@ -88,11 +88,11 @@ export default function Discover() {
       {!mood && <button className="btn outline mobile-filters" type="button" onClick={() => setFilters(true)}><SlidersHorizontal size={16} /> Filters</button>}
     </div>
     {mood && <div className="chips">
-      {moods.map(([id, label]) => <button type="button" className={`chip ${id === mood ? 'selected' : ''}`} key={id} onClick={() => update('mood', id)}>{label}</button>)}
+      {moods.map(([id, label]) => <button type="button" aria-pressed={id === mood} className={`chip ${id === mood ? 'selected' : ''}`} key={id} onClick={() => update('mood', id)}>{label}</button>)}
       <button type="button" className="chip" onClick={() => update('mood', '')}>All films <X size={13} /></button>
     </div>}
     {mood ? <MoodResults mood={mood} titleQuery={new URLSearchParams(settled).get('q')} /> : <div className="discovery-layout">
-      <aside className="desktop-filters" aria-label="Movie filters">{filterComponent}
+      <aside className="desktop-filters" aria-label="Movie filters"><h2>Filters</h2>{filterComponent}
         {filterOptions.error && <State error={filterOptions.error} retry={filterOptions.refresh} />}</aside>
       <section aria-label="Search results">
         {active.length > 0 && <div className="chips active-filters">{active.map(([key, value]) =>
@@ -103,7 +103,7 @@ export default function Discover() {
         <State pending={results.pending} error={results.error} retry={results.refresh}
           empty={results.data?.count === 0 ? 'No films match. Try a different title or reset a filter.' : undefined}>
           {results.data && <>
-            <p className="result-count" role="status">{results.data.count.toLocaleString()} films</p>
+            <p className="result-count" role="status">{results.data.count.toLocaleString()} {results.data.count === 1 ? 'film' : 'films'}</p>
             <div className="movie-grid">{results.data.results.map(movie => <MovieCard key={movie.movie_id} movie={movie} />)}</div>
             {results.data.pages > 1 && <nav className="pagination" aria-label="Film pages">
               <button className="btn outline" disabled={results.data.page <= 1} onClick={() => update('page', String(results.data.page - 1))}><ArrowLeft size={16} /> Previous</button>

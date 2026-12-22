@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Menu, Search, Sparkles, UserRound, X } from 'lucide-react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth, useLibrary } from '../context/contexts';
@@ -6,8 +6,8 @@ import { sourceLinks } from '../lib/content';
 import { Brand, Dialog } from './Shared';
 
 const links = [
-  ['/', 'Home'], ['/discover', 'Discover'], ['/ai-concierge', 'AI Concierge'],
-  ['/collections', 'Collections'], ['/library', 'My Library'],
+  ['/discover', 'Discover'], ['/ai-concierge', 'AI Concierge'],
+  ['/collections', 'Collections'], ['/library', 'My Library'], ['/engineering', 'Project overview'],
 ];
 
 export function Navigation() {
@@ -15,6 +15,8 @@ export function Navigation() {
   const [menu, setMenu] = useState(false);
   const [query, setQuery] = useState('');
   const [scrolled, setScrolled] = useState(false);
+  const menuButton = useRef(null);
+  const menuLinks = useRef(null);
   const { user } = useAuth();
   const navigate = useNavigate();
   const { pathname } = useLocation();
@@ -23,9 +25,9 @@ export function Navigation() {
     const keydown = event => {
       if (event.key.toLowerCase() === 'k' && (event.ctrlKey || event.metaKey)) {
         event.preventDefault();
+        setMenu(false);
         setSearch(value => !value);
       }
-      if (event.key === 'Escape') setMenu(false);
     };
     scroll();
     window.addEventListener('scroll', scroll, { passive: true });
@@ -35,6 +37,9 @@ export function Navigation() {
       window.removeEventListener('keydown', keydown);
     };
   }, []);
+  useEffect(() => {
+    if (menu) menuLinks.current?.querySelector('a')?.focus();
+  }, [menu]);
   function submit(event) {
     event.preventDefault();
     if (!query.trim()) return;
@@ -43,20 +48,25 @@ export function Navigation() {
     setMenu(false);
   }
   return <>
-    <header className={`site-header ${scrolled || pathname !== '/' || menu ? 'solid' : ''}`}>
+    <header className={`site-header ${scrolled || pathname !== '/' || menu ? 'solid' : ''}`} onKeyDown={event => {
+      if (event.key === 'Escape' && menu) {
+        setMenu(false);
+        menuButton.current?.focus();
+      }
+    }}>
       <div className="container header-inner">
         <Brand />
-        <nav className={`primary-nav ${menu ? 'is-open' : ''}`} id="primary-nav" aria-label="Main navigation">
-          {links.map(([path, text]) => <NavLink key={path} end={path === '/'} to={path} onClick={() => setMenu(false)}>{text}</NavLink>)}
+        <nav ref={menuLinks} className={`primary-nav ${menu ? 'is-open' : ''}`} id="primary-nav" aria-label="Main navigation">
+          {links.map(([path, text]) => <NavLink key={path} to={path} onClick={() => setMenu(false)}>{text}</NavLink>)}
         </nav>
         <div className="header-actions">
-          <button className="nav-search" onClick={() => { setMenu(false); setSearch(true); }} aria-label="Open movie search · ⌘ K" aria-keyshortcuts="Control+k Meta+k">
-            <Search size={19} /><kbd aria-hidden="true">⌘ K</kbd>
+          <button className="nav-search" onClick={() => { setMenu(false); setSearch(true); }} aria-label="Open movie search" aria-keyshortcuts="Control+k Meta+k">
+            <Search size={19} />
           </button>
           <Link className="btn nav-account" to={user ? '/library' : '/login'} aria-label={user ? 'My account' : 'Sign in'}>
             <UserRound size={15} /><span>{user ? 'Account' : 'Sign in'}</span>
           </Link>
-          <button className="nav-menu icon-btn" aria-label={menu ? 'Close navigation' : 'Open navigation'}
+          <button ref={menuButton} className="nav-menu icon-btn" aria-label={menu ? 'Close navigation' : 'Open navigation'}
             aria-controls="primary-nav" aria-expanded={menu} onClick={() => setMenu(value => !value)}>
             {menu ? <X size={19} /> : <Menu size={21} />}
           </button>
@@ -80,7 +90,7 @@ export function Footer() {
     <div className="container footer-grid">
       <div><Brand /><p>Your personal cinema intelligence.</p></div>
       <nav aria-label="Footer"><Link to="/discover">Discover</Link><Link to="/collections">Collections</Link>
-        <Link to="/library">My Library</Link><Link to="/engineering">Engineering</Link><Link to="/privacy">Privacy</Link></nav>
+        <Link to="/library">My Library</Link><Link to="/engineering">Project overview</Link><Link to="/privacy">Privacy</Link></nav>
       <div className="footer-external">
         <a href={sourceLinks.github}>GitHub <ArrowUpRight size={14} /></a>
         <a href={sourceLinks.portfolio}>Developer portfolio <ArrowUpRight size={14} /></a>
