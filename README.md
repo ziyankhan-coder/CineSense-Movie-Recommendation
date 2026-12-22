@@ -119,7 +119,7 @@ npm run test:e2e
 
 Swagger is generated from the versioned API. The draft CI workflow runs migration checks, backend tests, schema validation, lint, build and browser smoke tests.
 
-For a later approved deployment, run the backend on HTTPS with explicit allowlists, a new signing key, PostgreSQL and shared Redis. Use `python manage.py collectstatic --noinput` where the host serves Django admin static files. Configure Vercel with `frontend` as the root, `npm run build` as the build command and `dist` as output. A same-site backend proxy is preferable for the HTTP-only refresh cookie. With cross-site HTTPS, set `COOKIE_SAMESITE=None` and exact CORS/CSRF origins, then verify target browsers accept the cookie. Set `DJANGO_TRUST_HTTPS_PROXY=true` only behind a trusted proxy that overwrites the forwarded scheme. Review provider credentials and rotate any keys exposed by the original deployment before releasing V2.
+For a later approved deployment, run the backend on HTTPS with explicit allowlists, a new signing key, PostgreSQL and shared Redis. Use `python manage.py collectstatic --noinput` where the host serves Django admin static files. Configure Vercel with `frontend` as the root, the build command from `frontend/vercel.json` and `dist` as output. A same-site backend proxy is preferable for the HTTP-only refresh cookie. With cross-site HTTPS, set `COOKIE_SAMESITE=None` and exact CORS/CSRF origins, then verify target browsers accept the cookie. Set `DJANGO_TRUST_HTTPS_PROXY=true` only behind a trusted proxy that overwrites the forwarded scheme. Review provider credentials and rotate any keys exposed by the original deployment before releasing V2.
 
 ## Data attribution and limits
 
@@ -131,4 +131,4 @@ The 4,812-film snapshot has limited recent releases and incomplete coverage of n
 
 Run CI and verify the frontend preview against a backend that serves `/api/v1/health/`. Use separate staging credentials to check live Google sign-in, Gemini and TMDB where configured. Confirm the production database backup before applying migrations.
 
-Vercel skips Git-triggered production frontend builds until `VITE_API_BASE_URL/api/v1/health/` returns a healthy V2 response. Preview builds continue while the backend is being prepared. Deploy the Django service first, verify its health endpoint, then redeploy the latest `main` frontend.
+The Vercel production build checks `/api/v1/health/` on the backend configured in `VITE_API_BASE_URL`. It retries while Render starts and reports a build error if the API remains unavailable. Preview builds can run while the backend is being prepared. Deploy Django first, verify its health endpoint, then deploy the latest `main` frontend.
