@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight, Search, SlidersHorizontal, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { localMatches } from '../lib/spotlight';
 import MovieCard from '../components/MovieCard';
 import { Dialog, State } from '../components/Shared';
 import { api } from '../lib/api';
@@ -20,6 +21,9 @@ function MovieFilters({ options, params, update, clear, showSort = true }) {
       <option value="">Any genre</option>{options.genres?.map(name => <option key={name}>{name}</option>)}</select></label>
     <label>Language<select value={params.get('language') || ''} onChange={e => update('language', e.target.value)}>
       <option value="">Any language</option>{options.languages?.map(code => <option value={code} key={code}>{languageName(code)}</option>)}</select></label>
+    {['director', 'actor'].map(key => <label key={key}>{key === 'director' ? 'Director' : 'Actor'}
+      <input maxLength={90} placeholder="Any name" value={params.get(key) || ''}
+        onChange={event => update(key, event.target.value, true)} /></label>)}
     {fields.map(([key, label, min, max]) => <label key={key}>{label}<input type="number" min={min} max={max} step={key === 'min_rating' ? '.5' : '1'}
       value={params.get(key) || ''} onChange={e => update(key, e.target.value)} placeholder={key === 'min_rating' ? 'Any rating' : 'Any'} /></label>)}
     {showSort && <label>Sort by<select value={params.get('sort') || 'relevance'} onChange={e => update('sort', e.target.value)}>
@@ -57,20 +61,25 @@ export default function Discover() {
   const matches = results.data?.results?.slice(0, 5) || [];
   const titleMatches = query.trim().length >= 2 && matches.length > 0 && settled === params.toString();
   const update = (key, value, replace = false) => {
-    const next = new URLSearchParams(params);
+    // BrowserRouter updates the URL before React commits the new route. A second
+    // quick edit must preserve any filters from that pending render.
+    const next = new URLSearchParams(window.location.search);
     if (value) next.set(key, value);
     else next.delete(key);
     if (key !== 'page') next.delete('page');
+    else document.querySelector('.discover-toolbar')?.scrollIntoView();
     setParams(next, { replace });
   };
   const clear = () => setParams(query ? { q: query } : {});
   const active = [...params.entries()].filter(([key]) => !['q', 'page', 'sort', 'mood'].includes(key));
+  const preview = !mood && !active.length && !params.has('page') && !params.has('sort') && !results.data
+    && query.trim().length >= 2 ? localMatches(query).slice(0, 5) : [];
   const filterComponent = <MovieFilters options={filterOptions.data || {}} params={params} update={update} clear={clear} />;
   return <div className="container page">
     <div className="page-heading">
       <p className="eyebrow violet">Movie catalog</p>
       <h1>Discover <em>films.</em></h1>
-      <p>Search by title or narrow the catalog by year, genre, language and runtime.</p>
+      <p>Search by title or filter by genre, language, cast and runtime.</p>
     </div>
     <div className="discover-toolbar">
       <form className="cinema-search" role="search" onBlur={e => {
@@ -100,6 +109,10 @@ export default function Discover() {
             {key === 'language' ? languageName(value) : key === 'genre' ? value : `${fields.find(f => f[0] === key)?.[1] || key}: ${value}`}
             <X size={13} />
           </button>)}</div>}
+        {preview.length > 0 && <>
+          <p className="result-count">From the spotlight selection</p>
+          <div className="movie-grid">{preview.map(movie => <MovieCard key={movie.movie_id} movie={movie} />)}</div>
+        </>}
         <State pending={results.pending} error={results.error} retry={results.refresh}
           empty={results.data?.count === 0 ? 'No films match. Try a different title or reset a filter.' : undefined}>
           {results.data && <>

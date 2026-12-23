@@ -35,6 +35,15 @@ npm run test:e2e
 
 [GitHub Actions](../.github/workflows/ci.yml) runs migration checks, the Django API tests, OpenAPI validation, frontend lint and build, and the Playwright suite.
 
+## Refresh the spotlight selection
+
+The homepage serves local artwork and a small snapshot while the API starts. The film picker samples that selection or the current watchlist. The full catalog remains accessible through Discover.
+
+Run `python frontend/scripts/export_spotlight.py` from the repository root with the backend Python environment active and local Django settings configured. Commit both generated files in `frontend/src/lib` after changing local artwork, featured titles, catalog fields or the ranking model.
+
+- `spotlight.json` contains films with a bundled poster, sorted by catalog popularity. Only featured films with a local backdrop include full details.
+- `related.json` contains the top ten matches from the same `neighbors()` function that powers the API. The film page replaces these results when the API responds. No personal information or provider credentials are exported.
+
 ## Deploy
 
 The public demo uses Vercel for React and Render for Django. Deploy Django first, then check that `GET /api/v1/health/` returns `status: ok`. Vercel runs from the `frontend` directory, uses the build command in `frontend/vercel.json`, and publishes `dist`. Set `VITE_API_BASE_URL` to the Django HTTPS origin. Production builds retry the API health check while Render starts.

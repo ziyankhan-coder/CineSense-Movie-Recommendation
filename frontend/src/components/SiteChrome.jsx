@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Menu, Search, Sparkles, UserRound, X } from 'lucide-react';
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useAuth, useLibrary } from '../context/contexts';
 import { sourceLinks } from '../lib/content';
+import FilmSearch from './FilmSearch';
 import { Brand, Dialog } from './Shared';
 
 const links = [
@@ -13,12 +14,10 @@ const links = [
 export function Navigation() {
   const [search, setSearch] = useState(false);
   const [menu, setMenu] = useState(false);
-  const [query, setQuery] = useState('');
   const [scrolled, setScrolled] = useState(false);
   const menuButton = useRef(null);
   const menuLinks = useRef(null);
   const { user } = useAuth();
-  const navigate = useNavigate();
   const { pathname } = useLocation();
   useEffect(() => {
     const scroll = () => setScrolled(window.scrollY > 25);
@@ -38,22 +37,26 @@ export function Navigation() {
     };
   }, []);
   useEffect(() => {
-    if (menu) menuLinks.current?.querySelector('a')?.focus();
-  }, [menu]);
-  function submit(event) {
-    event.preventDefault();
-    if (!query.trim()) return;
-    navigate(`/discover?${new URLSearchParams({ q: query.trim() })}`);
-    setSearch(false);
-    setMenu(false);
-  }
-  return <>
-    <header className={`site-header ${scrolled || pathname !== '/' || menu ? 'solid' : ''}`} onKeyDown={event => {
-      if (event.key === 'Escape' && menu) {
+    if (!menu) return;
+    menuLinks.current?.querySelector('a')?.focus();
+    function escape(event) {
+      if (event.key === 'Escape' && !event.defaultPrevented) {
         setMenu(false);
         menuButton.current?.focus();
       }
-    }}>
+    }
+    function outside(event) {
+      if (!menuLinks.current?.contains(event.target) && !menuButton.current?.contains(event.target)) setMenu(false);
+    }
+    window.addEventListener('keydown', escape);
+    document.addEventListener('pointerdown', outside);
+    return () => {
+      window.removeEventListener('keydown', escape);
+      document.removeEventListener('pointerdown', outside);
+    };
+  }, [menu]);
+  return <>
+    <header className={`site-header ${scrolled || pathname !== '/' || menu ? 'solid' : ''}`}>
       <div className="container header-inner">
         <Brand />
         <nav ref={menuLinks} className={`primary-nav ${menu ? 'is-open' : ''}`} id="primary-nav" aria-label="Main navigation">
@@ -74,11 +77,7 @@ export function Navigation() {
       </div>
     </header>
     {search && <Dialog title="Search films" onClose={() => setSearch(false)}>
-      <form className="inline-form" onSubmit={submit}>
-        <input className="field" aria-label="Movie title" placeholder="Search by title…" value={query} maxLength={120}
-          onChange={event => setQuery(event.target.value)} autoFocus />
-        <button className="btn primary" type="submit">Search</button>
-      </form>
+      <FilmSearch onClose={() => setSearch(false)} />
       <Link className="text-link" to="/ai-concierge" onClick={() => setSearch(false)}><Sparkles size={16} /> Search by mood or story</Link>
     </Dialog>}
   </>;
@@ -88,7 +87,7 @@ export function Footer() {
   const { message } = useLibrary();
   return <footer className="site-footer">
     <div className="container footer-grid">
-      <div><Brand /><p>Your personal cinema intelligence.</p></div>
+      <div><Brand /><p>Find films through the ones you love.</p></div>
       <nav aria-label="Footer"><Link to="/discover">Discover</Link><Link to="/collections">Collections</Link>
         <Link to="/library">My Library</Link><Link to="/engineering">Project overview</Link><Link to="/privacy">Privacy</Link></nav>
       <div className="footer-external">

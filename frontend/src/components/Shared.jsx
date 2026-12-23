@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight, Clapperboard, Film } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Clapperboard } from 'lucide-react';
 import * as m from 'motion/react-m';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
@@ -42,26 +42,40 @@ export function Artwork({ movie, eager = false, className = '' }) {
       srcSet={!movie.poster_local && movie.poster_large ? `${url} 342w, ${movie.poster_large} 500w` : undefined}
       sizes="(max-width: 640px) 42vw, 220px" loading={eager ? 'eager' : 'lazy'} decoding="async"
       onError={() => setFailed(url)} />
-    : <div className={`poster-fallback ${className}`} data-tone={(movie.movie_id || 0) % 4}>
-      <Film size={26} aria-hidden="true" /><span>{movie.title}</span>
+    : <div className={`poster-fallback ${className}`} data-tone={(movie.movie_id || 0) % 6}>
+      <span data-long={movie.title?.length > 25}>{movie.title}</span>
     </div>;
 }
 
-export function FilmSkeletons() {
-  return <div className="movie-grid skeleton-grid" role="status" aria-label="Loading films">
-    {Array.from({ length: 6 }, (_, index) => <div className="film-skeleton" key={index} aria-hidden="true" />)}
-  </div>;
-}
-
-export function Carousel({ label, children }) {
+export function Carousel({ label, children, heading }) {
   const list = useRef(null);
+  const [bounds, setBounds] = useState({ start: true, end: false });
+  useEffect(() => {
+    const track = list.current;
+    function measure() {
+      const start = track.scrollLeft <= 1;
+      const end = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+      setBounds(prev => prev.start === start && prev.end === end ? prev : { start, end });
+    }
+    const resize = new ResizeObserver(measure);
+    resize.observe(track);
+    track.addEventListener('scroll', measure, { passive: true });
+    measure();
+    return () => {
+      resize.disconnect();
+      track.removeEventListener('scroll', measure);
+    };
+  }, [children.length]);
   const scroll = (direction) => list.current?.scrollBy({ left: list.current.clientWidth * .8 * direction });
   return <div className="carousel">
-    <div className="carousel-controls">
-      <button className="icon-btn" type="button" aria-label={`Previous ${label}`} onClick={() => scroll(-1)}><ArrowLeft size={16} /></button>
-      <button className="icon-btn" type="button" aria-label={`Next ${label}`} onClick={() => scroll(1)}><ArrowRight size={16} /></button>
+    <div className="carousel-bar">
+      {heading}
+      <div className="carousel-controls">
+        <button className="icon-btn" type="button" aria-label={`Previous ${label}`} disabled={bounds.start} onClick={() => scroll(-1)}><ArrowLeft size={16} /></button>
+        <button className="icon-btn" type="button" aria-label={`Next ${label}`} disabled={bounds.end} onClick={() => scroll(1)}><ArrowRight size={16} /></button>
+      </div>
     </div>
-    <div className="carousel-track" ref={list} aria-label={label}>{children}</div>
+    <div className="carousel-track" role="group" ref={list} aria-label={label}>{children}</div>
   </div>;
 }
 
@@ -84,6 +98,7 @@ export function Dialog({ title, onClose, children, className = '' }) {
     const dialog = ref.current;
     const focus = document.activeElement;
     dialog.showModal();
+    dialog.querySelector('[data-initial-focus]')?.focus();
     return () => { if (dialog.open) dialog.close(); focus?.focus?.(); };
   }, []);
   return <dialog ref={ref} className={`dialog ${className}`} onCancel={event => { event.preventDefault(); onClose(); }}

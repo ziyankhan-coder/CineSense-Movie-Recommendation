@@ -1,0 +1,703 @@
+{
+  "157336": [
+    {
+      "movie_id": 49026,
+      "title": "The Dark Knight Rises",
+      "year": 2012,
+      "genres": [
+        "Action",
+        "Crime",
+        "Drama",
+        "Thriller"
+      ],
+      "runtime": 165,
+      "language": "en",
+      "rating": 7.6,
+      "reasons": [
+        "Shares a director with Interstellar",
+        "Shared themes: imax",
+        "Shares cast with Interstellar",
+        "Shared genres: Drama"
+      ]
+    },
+    {
+      "movie_id": 1124,
+      "title": "The Prestige",
+      "year": 2006,
+      "genres": [
+        "Drama",
+        "Mystery",
+        "Thriller"
+      ],
+      "runtime": 130,
+      "language": "en",
+      "rating": 8.0,
+      "reasons": [
+        "Shares a director with Interstellar",
+        "Shares cast with Interstellar",
+        "Shared genres: Drama"
+      ]
+    },
+    {
+      "movie_id": 272,
+      "title": "Batman Begins",
+      "year": 2005,
+      "genres": [
+        "Action",
+        "Crime",
+        "Drama"
+      ],
+      "runtime": 140,
+      "language": "en",
+      "rating": 7.5,
+      "reasons": [
+        "Shares a director with Interstellar",
+        "Shares cast with Interstellar",
+        "Shared genres: Drama"
+      ]
+    },
+    {
+      "movie_id": 155,
+      "title": "The Dark Knight",
+      "year": 2008,
+      "genres": [
+        "Drama",
+        "Action",
+        "Crime",
+        "Thriller"
+      ],
+      "runtime": 152,
+      "language": "en",
+      "rating": 8.2,
+      "poster_local": "/art/155-poster.webp",
+      "poster": "https://image.tmdb.org/t/p/w342/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
+      "reasons": [
+        "Shares a director with Interstellar",
+        "Shared themes: imax",
+        "Shares cast with Interstellar",
+        "Shared genres: Drama"
+      ]
+    },
+    {
+      "movie_id": 286217,
+      "title": "The Martian",
+      "year": 2015,
+      "genres": [
+        "Drama",
+        "Adventure",
+        "Science Fiction"
+      ],
+      "runtime": 141,
+      "language": "en",
+      "rating": 7.6,
+      "poster_local": "/art/286217-poster.webp",
+      "poster": "https://image.tmdb.org/t/p/w342/5BHuvQ6p9kfc091Z8RiFNhCwL4b.jpg",
+      "reasons": [
+        "Shared themes: astronaut, nasa",
+        "Shares cast with Interstellar",
+        "Shared genres: Adventure, Drama"
+      ]
+    },
+    {
+      "movie_id": 290595,
+      "title": "The Huntsman: Winter's War",
+      "year": 2016,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Drama"
+      ],
+      "runtime": 114,
+      "language": "en",
+      "rating": 6.0,
+      "reasons": [
+        "Shares cast with Interstellar",
+        "Shared genres: Adventure, Drama"
+      ]
+    },
+    {
+      "movie_id": 27205,
+      "title": "Inception",
+      "year": 2010,
+      "genres": [
+        "Action",
+        "Thriller",
+        "Science Fiction",
+        "Mystery",
+        "Adventure"
+      ],
+      "runtime": 148,
+      "language": "en",
+      "rating": 8.1,
+      "poster_local": "/art/27205-poster.webp",
+      "poster": "https://image.tmdb.org/t/p/w342/ljsZTbVsrQSqZgWeep2B1QiDKuh.jpg",
+      "reasons": [
+        "Shares a director with Interstellar",
+        "Shared genres: Adventure, Science Fiction"
+      ]
+    },
+    {
+      "movie_id": 686,
+      "title": "Contact",
+      "year": 1997,
+      "genres": [
+        "Drama",
+        "Science Fiction",
+        "Mystery"
+      ],
+      "runtime": 150,
+      "language": "en",
+      "rating": 7.2,
+      "reasons": [
+        "Shared themes: nasa, scientist",
+        "Shares cast with Interstellar",
+        "Shared genres: Drama, Science Fiction"
+      ]
+    },
+    {
+      "movie_id": 12155,
+      "title": "Alice in Wonderland",
+      "year": 2010,
+      "genres": [
+        "Family",
+        "Fantasy",
+        "Adventure"
+      ],
+      "runtime": 108,
+      "language": "en",
+      "rating": 6.4,
+      "reasons": [
+        "Shares cast with Interstellar",
+        "Shared genres: Adventure"
+      ]
+    },
+    {
+      "movie_id": 230266,
+      "title": "Miss Julie",
+      "year": 2014,
+      "genres": [
+        "Drama"
+      ],
+      "runtime": 120,
+      "language": "en",
+      "rating": 5.9,
+      "reasons": [
+        "Shares cast with Interstellar",
+        "Shared genres: Drama"
+      ]
+    }
+  ],
+  "27205": [
+    {
+      "movie_id": 281957,
+      "title": "The Revenant",
+      "year": 2015,
+      "genres": [
+        "Western",
+        "Drama",
+        "Adventure",
+        "Thriller"
+      ],
+      "runtime": 156,
+      "language": "en",
+      "rating": 7.3,
+      "reasons": [
+        "Shares cast with Inception",
+        "Shared genres: Adventure, Thriller"
+      ]
+    },
+    {
+      "movie_id": 1124,
+      "title": "The Prestige",
+      "year": 2006,
+      "genres": [
+        "Drama",
+        "Mystery",
+        "Thriller"
+      ],
+      "runtime": 130,
+      "language": "en",
+      "rating": 8.0,
+      "reasons": [
+        "Shares a director with Inception",
+        "Shared genres: Mystery, Thriller"
+      ]
+    },
+    {
+      "movie_id": 138697,
+      "title": "Don Jon",
+      "year": 2013,
+      "genres": [
+        "Romance",
+        "Comedy",
+        "Drama"
+      ],
+      "runtime": 90,
+      "language": "en",
+      "rating": 5.9,
+      "reasons": [
+        "Shares cast with Inception"
+      ]
+    },
+    {
+      "movie_id": 87499,
+      "title": "The East",
+      "year": 2013,
+      "genres": [
+        "Drama",
+        "Thriller"
+      ],
+      "runtime": 116,
+      "language": "en",
+      "rating": 6.5,
+      "reasons": [
+        "Shares cast with Inception",
+        "Shared genres: Thriller"
+      ]
+    },
+    {
+      "movie_id": 157336,
+      "title": "Interstellar",
+      "year": 2014,
+      "genres": [
+        "Adventure",
+        "Drama",
+        "Science Fiction"
+      ],
+      "runtime": 169,
+      "language": "en",
+      "rating": 8.1,
+      "poster_local": "/art/157336-poster.webp",
+      "poster": "https://image.tmdb.org/t/p/w342/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
+      "reasons": [
+        "Shares a director with Inception",
+        "Shared genres: Adventure, Science Fiction"
+      ]
+    },
+    {
+      "movie_id": 59967,
+      "title": "Looper",
+      "year": 2012,
+      "genres": [
+        "Action",
+        "Thriller",
+        "Science Fiction"
+      ],
+      "runtime": 118,
+      "language": "en",
+      "rating": 6.6,
+      "reasons": [
+        "Shares cast with Inception",
+        "Shared genres: Action, Science Fiction"
+      ]
+    },
+    {
+      "movie_id": 76341,
+      "title": "Mad Max: Fury Road",
+      "year": 2015,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Science Fiction",
+        "Thriller"
+      ],
+      "runtime": 120,
+      "language": "en",
+      "rating": 7.2,
+      "poster_local": "/art/76341-poster.webp",
+      "poster": "https://image.tmdb.org/t/p/w342/ulcAi4dKpAjHwYGS08vNyx9H6I9.jpg",
+      "reasons": [
+        "Shares cast with Inception",
+        "Shared genres: Action, Adventure"
+      ]
+    },
+    {
+      "movie_id": 320,
+      "title": "Insomnia",
+      "year": 2002,
+      "genres": [
+        "Crime",
+        "Mystery",
+        "Thriller"
+      ],
+      "runtime": 118,
+      "language": "en",
+      "rating": 6.8,
+      "reasons": [
+        "Shares a director with Inception",
+        "Shared genres: Mystery, Thriller"
+      ]
+    },
+    {
+      "movie_id": 49026,
+      "title": "The Dark Knight Rises",
+      "year": 2012,
+      "genres": [
+        "Action",
+        "Crime",
+        "Drama",
+        "Thriller"
+      ],
+      "runtime": 165,
+      "language": "en",
+      "rating": 7.6,
+      "reasons": [
+        "Shares a director with Inception",
+        "Shares cast with Inception",
+        "Shared genres: Action, Thriller"
+      ]
+    },
+    {
+      "movie_id": 77,
+      "title": "Memento",
+      "year": 2000,
+      "genres": [
+        "Mystery",
+        "Thriller"
+      ],
+      "runtime": 113,
+      "language": "en",
+      "rating": 8.1,
+      "reasons": [
+        "Shares a director with Inception",
+        "Shared genres: Mystery, Thriller"
+      ]
+    }
+  ],
+  "286217": [
+    {
+      "movie_id": 157336,
+      "title": "Interstellar",
+      "year": 2014,
+      "genres": [
+        "Adventure",
+        "Drama",
+        "Science Fiction"
+      ],
+      "runtime": 169,
+      "language": "en",
+      "rating": 8.1,
+      "poster_local": "/art/157336-poster.webp",
+      "poster": "https://image.tmdb.org/t/p/w342/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
+      "reasons": [
+        "Shared themes: astronaut, nasa",
+        "Shares cast with The Martian",
+        "Shared genres: Adventure, Drama"
+      ]
+    },
+    {
+      "movie_id": 348,
+      "title": "Alien",
+      "year": 1979,
+      "genres": [
+        "Horror",
+        "Action",
+        "Thriller",
+        "Science Fiction"
+      ],
+      "runtime": 117,
+      "language": "en",
+      "rating": 7.9,
+      "reasons": [
+        "Shares a director with The Martian",
+        "Shared themes: space, spaceship",
+        "Shared genres: Science Fiction"
+      ]
+    },
+    {
+      "movie_id": 70981,
+      "title": "Prometheus",
+      "year": 2012,
+      "genres": [
+        "Science Fiction",
+        "Adventure",
+        "Mystery"
+      ],
+      "runtime": 124,
+      "language": "en",
+      "rating": 6.3,
+      "reasons": [
+        "Shares a director with The Martian",
+        "Shared genres: Adventure, Science Fiction"
+      ]
+    },
+    {
+      "movie_id": 78,
+      "title": "Blade Runner",
+      "year": 1982,
+      "genres": [
+        "Science Fiction",
+        "Drama",
+        "Thriller"
+      ],
+      "runtime": 117,
+      "language": "en",
+      "rating": 7.9,
+      "reasons": [
+        "Shares a director with The Martian",
+        "Shared genres: Drama, Science Fiction"
+      ]
+    },
+    {
+      "movie_id": 290595,
+      "title": "The Huntsman: Winter's War",
+      "year": 2016,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Drama"
+      ],
+      "runtime": 114,
+      "language": "en",
+      "rating": 6.0,
+      "reasons": [
+        "Shares cast with The Martian",
+        "Shared genres: Adventure, Drama"
+      ]
+    },
+    {
+      "movie_id": 1956,
+      "title": "Gerry",
+      "year": 2002,
+      "genres": [
+        "Mystery",
+        "Drama",
+        "Adventure"
+      ],
+      "runtime": 103,
+      "language": "en",
+      "rating": 6.2,
+      "reasons": [
+        "Shares cast with The Martian",
+        "Shared genres: Adventure, Drama"
+      ]
+    },
+    {
+      "movie_id": 9849,
+      "title": "My Favorite Martian",
+      "year": 1999,
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Family",
+        "Science Fiction"
+      ],
+      "runtime": 94,
+      "language": "en",
+      "rating": 5.1,
+      "reasons": [
+        "Shares cast with The Martian",
+        "Shared genres: Drama, Science Fiction"
+      ]
+    },
+    {
+      "movie_id": 64720,
+      "title": "Take Shelter",
+      "year": 2011,
+      "genres": [
+        "Thriller",
+        "Drama"
+      ],
+      "runtime": 120,
+      "language": "en",
+      "rating": 7.1,
+      "reasons": [
+        "Shares cast with The Martian",
+        "Shared genres: Drama"
+      ]
+    },
+    {
+      "movie_id": 22798,
+      "title": "Whip It",
+      "year": 2009,
+      "genres": [
+        "Drama"
+      ],
+      "runtime": 111,
+      "language": "en",
+      "rating": 6.7,
+      "reasons": [
+        "Shared themes: duringcreditsstinger",
+        "Shares cast with The Martian",
+        "Shared genres: Drama"
+      ]
+    },
+    {
+      "movie_id": 48289,
+      "title": "The Debt",
+      "year": 2010,
+      "genres": [
+        "Drama",
+        "Thriller"
+      ],
+      "runtime": 113,
+      "language": "en",
+      "rating": 6.3,
+      "reasons": [
+        "Shares cast with The Martian",
+        "Shared genres: Drama"
+      ]
+    }
+  ],
+  "244786": [
+    {
+      "movie_id": 228205,
+      "title": "The Longest Ride",
+      "year": 2015,
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "runtime": 128,
+      "language": "en",
+      "rating": 7.3,
+      "reasons": [
+        "Shared themes: young adult",
+        "Shares cast with Whiplash",
+        "Shared genres: Drama"
+      ]
+    },
+    {
+      "movie_id": 27585,
+      "title": "Rabbit Hole",
+      "year": 2010,
+      "genres": [
+        "Drama"
+      ],
+      "runtime": 91,
+      "language": "en",
+      "rating": 6.9,
+      "reasons": [
+        "Shares cast with Whiplash",
+        "Shared genres: Drama"
+      ]
+    },
+    {
+      "movie_id": 6073,
+      "title": "The Mexican",
+      "year": 2001,
+      "genres": [
+        "Action",
+        "Comedy",
+        "Crime",
+        "Romance"
+      ],
+      "runtime": 123,
+      "language": "en",
+      "rating": 5.8,
+      "reasons": [
+        "Shares cast with Whiplash"
+      ]
+    },
+    {
+      "movie_id": 14536,
+      "title": "New in Town",
+      "year": 2009,
+      "genres": [
+        "Comedy"
+      ],
+      "runtime": 97,
+      "language": "en",
+      "rating": 5.2,
+      "reasons": [
+        "Shares cast with Whiplash"
+      ]
+    },
+    {
+      "movie_id": 157386,
+      "title": "The Spectacular Now",
+      "year": 2013,
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Romance"
+      ],
+      "runtime": 95,
+      "language": "en",
+      "rating": 6.8,
+      "reasons": [
+        "Shares cast with Whiplash",
+        "Shared genres: Drama"
+      ]
+    },
+    {
+      "movie_id": 225565,
+      "title": "That Awkward Moment",
+      "year": 2014,
+      "genres": [
+        "Comedy",
+        "Romance"
+      ],
+      "runtime": 94,
+      "language": "en",
+      "rating": 6.1,
+      "reasons": [
+        "Shared themes: young adult",
+        "Shares cast with Whiplash"
+      ]
+    },
+    {
+      "movie_id": 5516,
+      "title": "The Ladykillers",
+      "year": 2004,
+      "genres": [
+        "Comedy",
+        "Crime",
+        "Thriller"
+      ],
+      "runtime": 104,
+      "language": "en",
+      "rating": 6.0,
+      "reasons": [
+        "Shares cast with Whiplash"
+      ]
+    },
+    {
+      "movie_id": 193722,
+      "title": "R100",
+      "year": 2013,
+      "genres": [
+        "Comedy",
+        "Drama"
+      ],
+      "runtime": 100,
+      "language": "ja",
+      "rating": 5.4,
+      "reasons": [
+        "Shared genres: Drama"
+      ]
+    },
+    {
+      "movie_id": 262504,
+      "title": "Allegiant",
+      "year": 2016,
+      "genres": [
+        "Adventure",
+        "Science Fiction"
+      ],
+      "runtime": 121,
+      "language": "en",
+      "rating": 5.9,
+      "reasons": [
+        "Shared themes: young adult",
+        "Shares cast with Whiplash"
+      ]
+    },
+    {
+      "movie_id": 166424,
+      "title": "Fantastic Four",
+      "year": 2015,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Science Fiction"
+      ],
+      "runtime": 100,
+      "language": "en",
+      "rating": 4.4,
+      "reasons": [
+        "Shares cast with Whiplash"
+      ]
+    }
+  ]
+}
