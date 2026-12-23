@@ -29,15 +29,15 @@ Run the CLI with the same scikit-learn and NumPy versions for consistent timings
 
 ## Browser and UI checks
 
-The Playwright smoke suite checks guest discovery and persistence, fuzzy search and filters, Concierge, account registration and sign-in, collections, Cinema DNA, server errors, and usable navigation without overflow at 360, 390, 768, 1024 and 1440 pixels. The two homepage screenshots in the README come from the running production build.
+The Playwright suite covers guest discovery and persistence, fuzzy search and filters, Concierge, account registration and sign-in, collections, Cinema DNA, the trailer player dialog, server errors, and navigation without horizontal overflow at 320, 390, 768, 850, 1024 and 1440 pixels. The README screenshots show the refreshed interface in a local production build.
 
 Median time from launching Django to receiving the first public catalog response across three local starts was 2.164 seconds for the original app and 1.408 seconds for V2. The probe compared V1's `/api/movies/` with V2's `/api/v1/movies/trending/` using the bundled catalog and disabled external providers.
 
 Backend tests passed on SQLite and a local PostgreSQL instance. A separate migration probe populated the V1 schema with a fixture user, profile, watchlist entry and review, applied the V2 migration in place, and verified that the rows survived.
 
-### Lighthouse 13.9 homepage run
+### Lighthouse 13.9 homepage baseline
 
-These measurements used the local Vite production preview, the Django backend, the local catalog and no provider credentials. The mobile profile uses Lighthouse’s simulated network and CPU throttling.
+These measurements predate the UI refresh. They used the local Vite production preview, the Django backend, the local catalog and no provider credentials. The mobile profile uses Lighthouse’s simulated network and CPU throttling.
 
 | Profile | Performance | Accessibility | Largest Contentful Paint | Total Blocking Time | Cumulative Layout Shift |
 | --- | ---: | ---: | ---: | ---: | ---: |

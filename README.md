@@ -1,30 +1,76 @@
-# CineSense 2.0
+# CineSense
 
-CineSense is a full-stack movie discovery app for finding films by title, mood, and taste. It combines a React and Vite interface with a Django REST API and explainable TF-IDF recommendations across 4,812 films.
+[![CineSense CI](https://github.com/ziyankhan-coder/CineSense-Movie-Recommendation/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ziyankhan-coder/CineSense-Movie-Recommendation/actions/workflows/ci.yml)
 
-## Try the guest demo
+CineSense is a movie discovery app built by [Ziyan Khan](https://ziyankhan.vercel.app). Search **4,812 films** by title, mood, or genre, see why similar films were recommended, and save what you want to watch. The app uses **React, Django REST Framework, and scikit-learn**.
 
-1. Open **Discover** and search for a film or filter by mood, genre, and language.
-2. Open **Interstellar** for its synopsis, credits, and recommendation reasons. Select **Play trailer** to open the official trailer.
-3. Save a film to your watchlist, build a **Cinema DNA** profile, or ask the Concierge for a Hindi comedy released after 2015.
+[Live demo](https://cine-sence-movie-recommendation.vercel.app/) · [Project walkthrough](https://cine-sence-movie-recommendation.vercel.app/engineering) · [API docs](https://cinesence-movierecommendation.onrender.com/api/v1/docs/) · [Model evaluation](docs/evaluation.md)
 
-The guest flow uses the bundled catalog and browser storage. Account sign-in adds synced watchlists, ratings, reviews, and collections. For the architecture, API and measured recommendation performance, see the app’s [Engineering page](https://cine-sence-movie-recommendation.vercel.app/engineering) and the [evaluation report](docs/evaluation.md).
+![CineSense desktop homepage with title search, an Interstellar feature, and a project overview link](docs/screenshots/home-desktop.webp)
 
-## Homepage previews
+<details>
+<summary>Mobile screenshot</summary>
 
-![CineSense homepage on desktop](docs/screenshots/home-desktop.webp)
+<img src="docs/screenshots/home-mobile.webp" alt="CineSense homepage on a phone with title search above the featured film" width="390">
 
-![CineSense homepage on mobile](docs/screenshots/home-mobile.webp)
+</details>
 
-## Run locally in VS Code
+## Try it in one minute
 
-Use Python 3.12+, Node.js 22+ and two VS Code terminals. The demo works with SQLite and the included TMDB catalog. Provider credentials enable optional live integrations.
+1. Search for [Interstelar](https://cine-sence-movie-recommendation.vercel.app/discover?q=Interstelar) to see how title search handles a typo. Open [Interstellar](https://cine-sence-movie-recommendation.vercel.app/movie/157336) for similar films, recommendation reasons, and **Play trailer**.
+2. Save Interstellar to your watchlist, then open [My Library](https://cine-sence-movie-recommendation.vercel.app/library) to see the saved film. Guest saves stay in your browser.
+3. Try an [AI Concierge query](https://cine-sence-movie-recommendation.vercel.app/ai-concierge?q=Find+a+Hindi+comedy+released+after+2015) or build a [Cinema DNA taste profile](https://cine-sence-movie-recommendation.vercel.app/cinema-dna) to see how preferences affect the results.
 
-**Terminal 1 · Django**
+These flows work with a guest session. If the public backend has been idle, the first catalog request may take longer while Render starts.
+
+## How it works
+
+| Layer | Implementation |
+| --- | --- |
+| Frontend | React and Vite power the responsive catalog, shareable search filters, movie pages, and guest library. |
+| API and storage | Django REST Framework serves the versioned API. SQLite supports local development and PostgreSQL is configurable. Accounts support watchlists, collections, ratings, and reviews. |
+| Recommendations | Sparse TF-IDF vectors weight synopsis, genres, keywords, and people. Cosine similarity finds related films. The taste ranker uses preferences and activity, and shows reasons for its suggestions. |
+| AI Concierge | Gemini extracts intent and filters when configured. Django queries the catalog and returns matching films. The app can fall back to catalog search. |
+
+[Architecture and implementation](docs/implementation.md) · [API notes](docs/api.md) · [OpenAPI schema](docs/openapi.yml)
+
+## Recommendation benchmark
+
+Held-out **MovieLens latest-small** evaluation across 393 viewers with a shared pool of 4,800 candidate films.
+
+| Model | NDCG@10 | Index storage | Median retrieval |
+| --- | ---: | ---: | ---: |
+| CountVectorizer baseline | 0.00984 | 176.22 MiB | 0.30 ms |
+| Weighted sparse TF-IDF | 0.02472 | 1.61 MiB | 1.54 ms |
+
+The sparse index improved the ranking score and cut index storage by about **99%**, with higher warm retrieval time. These are offline measurements. The [evaluation report](docs/evaluation.md) explains the test split, limitations, and reproduction command.
+
+## Run locally
+
+Use Python **3.12+**, Node.js **22+**, and two terminals. SQLite and the bundled catalog support the guest demo without provider credentials.
+
+```bash
+git clone https://github.com/ziyankhan-coder/CineSense-Movie-Recommendation.git
+cd CineSense-Movie-Recommendation
+```
+
+**Backend on Windows PowerShell**
+
+```powershell
+cd backend
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+Copy-Item .env.example .env
+.\.venv\Scripts\python.exe manage.py migrate
+.\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8000
+```
+
+<details>
+<summary>Backend on macOS or Linux</summary>
 
 ```bash
 cd backend
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 cp .env.example .env
@@ -32,9 +78,9 @@ python manage.py migrate
 python manage.py runserver 127.0.0.1:8000
 ```
 
-Windows PowerShell equivalents are `py -3.12 -m venv .venv`, `.\.venv\Scripts\Activate.ps1` and `Copy-Item .env.example .env`. You can run `.\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8000` directly if the shell restricts activation scripts.
+</details>
 
-**Terminal 2 · React**
+**Frontend in a second terminal from the repository root**
 
 ```bash
 cd frontend
@@ -42,93 +88,8 @@ npm ci
 npm run dev -- --host 127.0.0.1
 ```
 
-Open [CineSense](http://127.0.0.1:5173), [API health](http://127.0.0.1:8000/api/v1/health/) or [Swagger UI](http://127.0.0.1:8000/api/v1/docs/). Use the same hostname consistently so the local session cookies work. Vite proxies `/api` to port 8000 by default.
+Open [the local app](http://127.0.0.1:5173) or [local Swagger UI](http://127.0.0.1:8000/api/v1/docs/). Use `127.0.0.1` consistently so local session cookies work. [Configuration, tests, and deployment](docs/maintenance.md)
 
-| Setting | Purpose |
-| --- | --- |
-| `DJANGO_DEBUG=true` | Enables loopback development. The provided backend example sets this. |
-| `DJANGO_SECRET_KEY` | Set a unique key for stable local sessions and a secret of at least 50 characters for production. Use Django’s `get_random_secret_key()`. |
-| `DJANGO_ALLOWED_HOSTS`, `DJANGO_CORS_ORIGINS`, `DJANGO_CSRF_TRUSTED_ORIGINS` | Exact host and origin allowlists. |
-| `DATABASE_URL` | Optional PostgreSQL URL. SQLite defaults to `backend/db.sqlite3`. |
-| `CACHE_URL` | Optional shared Redis cache for API data and throttling. Used in multiworker setups. |
-| `TMDB_READ_TOKEN` | Optional backend-only TMDB read token for metadata, live trending and official trailers. |
-| `GEMINI_API_KEY`, `GEMINI_MODEL` | Optional backend-only Gemini credentials and model. Without them, Concierge uses catalog search. |
-| `GOOGLE_CLIENT_ID`, `VITE_GOOGLE_CLIENT_ID` | Same public Google web client ID on both sides. Configure the Vite origin in Google’s OAuth client settings. |
-| `VITE_API_BASE_URL` | Empty for Vite’s local proxy. Set an explicit HTTPS backend origin for split-origin deployments. |
+## Data and credits
 
-Keep real values in local `.env` files or the destination's secret store. For the same machine, a randomly generated development key can be saved in `.env` to keep sessions valid between restarts.
-
-## What to try
-
-1. Search for `Interstelar`, apply filters, share the URL, and open **Interstellar**. Check the metadata, official trailer and similar-film explanations.
-2. Add a favorite and a watchlist item as a guest. Open **My Library** and refresh to check local persistence.
-3. Open **Cinema DNA**, choose genres, languages and favorite films, and save a guest taste profile. See which preferences contributed to the results.
-4. Ask the Concierge for a Hindi comedy released after 2015, compare `"Interstellar" and "Inception"`, and ask for a film like Interstellar under two hours.
-5. Register, sign in, rate a film, create a collection, add from a detail page, and refresh the library. Check removal, history, account sign-out and spoiler display.
-6. Use keyboard search with Ctrl/Cmd + K, close dialogs with Escape, and check navigation and card actions on a narrow viewport.
-
-## Data and architecture
-
-```mermaid
-flowchart LR
-  UI["React and Vite"] --> API["Django REST API"]
-  API --> UserData["SQLite or PostgreSQL"]
-  API --> Catalog["TMDB snapshot and cache"]
-  API --> Intent["Gemini intent extraction"]
-  Catalog --> Rank["Sparse ranking"]
-  Intent --> Rank
-  UserData --> Rank
-```
-
-- **Catalog** uses TMDB movie IDs for movies, activity, collections and recommendations. A local dataset supports discovery and inference. Live TMDB enriches details and title search when configured. The homepage labels the snapshot as popular when live trending is unavailable.
-- **Retrieval** applies TF-IDF separately to synopsis, genres, keywords, and people, then joins the weighted normalized components. Cosine similarity is the angle-based relevance between sparse vectors. The personal ranker combines similarity, preferred genres, languages, themes, runtime and a genre-based pace proxy, and caps repeated lead genres in the list.
-- **Grounding** validates model-produced filters and title strings, looks up catalog records, ranks them, then builds the response from verified data. Gemini receives the current query and up to three prior search messages. Opted-in personalization is applied by the backend with account preferences and activity.
-- **Persistence** uses the existing Django user, profile, watchlist and review tables. The new migration adds Google subject and preferences to the profile, spoiler flags and a rating constraint to reviews, and tables for activity, collection membership and referenced live film records.
-- **Sessions** use short-lived JWT access tokens in memory and rotating HTTP-only refresh cookies. Google sign-in checks the provider token and binds a user to the verified subject. Password validation, user-scoped queries, explicit hosts and origins, rate limits and request timeouts apply.
-
-See [implementation plan](docs/implementation.md), [API notes](docs/api.md), [OpenAPI schema](docs/openapi.yml) and [evaluation](docs/evaluation.md).
-
-## Upgrade an existing database
-
-Copy the existing SQLite file to a backup outside the project, keep the original app stopped, and run `python manage.py migrate` with the V2 backend pointed at the original database. Migrations add V2 fields and tables to existing users, reviews and watchlists. Older saved IDs that cannot be verified remain visible as unavailable entries. Rotating the Django key invalidates previous sessions. Legacy Google-only accounts require separately verified recovery because old accounts have no trusted Google subject. A password-authenticated account continues to use its existing password.
-
-For a PostgreSQL move, migrate SQLite first. Export a private fixture with:
-
-```bash
-python manage.py dumpdata --natural-foreign --natural-primary \
-  --exclude contenttypes --exclude auth.permission --exclude admin.logentry \
-  --exclude sessions --exclude token_blacklist --output /path/outside/repo/cinesense-private.json
-```
-
-Set `DATABASE_URL` to an empty PostgreSQL database in `.env`, run `python manage.py migrate`, then run `python manage.py loaddata /path/outside/repo/cinesense-private.json`. Verify account, watchlist and review counts before switching traffic. Keep the fixture private because it includes user data and password hashes.
-
-## Checks and later deployment
-
-```bash
-# backend, inside the activated environment
-python manage.py test api
-python manage.py makemigrations --check --dry-run
-python manage.py spectacular --validate --fail-on-warn --file openapi.yml
-
-# frontend, from a shell with the backend Python environment on PATH
-npm run lint
-npm run build
-npx playwright install chromium
-npm run test:e2e
-```
-
-Swagger is generated from the versioned API. The draft CI workflow runs migration checks, backend tests, schema validation, lint, build and browser smoke tests.
-
-For a later approved deployment, run the backend on HTTPS with explicit allowlists, a new signing key, PostgreSQL and shared Redis. Use `python manage.py collectstatic --noinput` where the host serves Django admin static files. Configure Vercel with `frontend` as the root, the build command from `frontend/vercel.json` and `dist` as output. A same-site backend proxy is preferable for the HTTP-only refresh cookie. With cross-site HTTPS, set `COOKIE_SAMESITE=None` and exact CORS/CSRF origins, then verify target browsers accept the cookie. Set `DJANGO_TRUST_HTTPS_PROXY=true` only behind a trusted proxy that overwrites the forwarded scheme. Review provider credentials and rotate any keys exposed by the original deployment before releasing V2.
-
-## Data attribution and limits
-
-The local catalog derives from the [TMDB 5000 Movie Dataset](https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata). Film data and artwork come from [TMDB](https://www.themoviedb.org/). This product uses the TMDB API but is not endorsed or certified by TMDB. Trailer clips are embedded from their authorized YouTube listings. Typeface licenses are included in `frontend/public/fonts/`.
-
-The 4,812-film snapshot has limited recent releases and incomplete coverage of non-English and regional cinema. It includes nine extra Hindi entries verified from their TMDB film pages for the local demo. Full artwork and trailer coverage depend on TMDB, and regional streaming availability is outside the product. Pace is inferred from genres. The MovieLens benchmark evaluates retrieval against historical ratings and does not measure a user's satisfaction. No viewing statistics are generated for an empty library.
-
-## Release checks
-
-Run CI and verify the frontend preview against a backend that serves `/api/v1/health/`. Use separate staging credentials to check live Google sign-in, Gemini and TMDB where configured. Confirm the production database backup before applying migrations.
-
-The Vercel production build checks `/api/v1/health/` on the backend configured in `VITE_API_BASE_URL`. It retries while Render starts and reports a build error if the API remains unavailable. Preview builds can run while the backend is being prepared. Deploy Django first, verify its health endpoint, then deploy the latest `main` frontend.
+The bundled catalog comes from the [TMDB 5000 Movie Dataset](https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata) and verified additions. Film data and artwork come from [TMDB](https://www.themoviedb.org/). CineSense uses the TMDB API but is not endorsed or certified by TMDB. The snapshot has limited recent releases and regional coverage. Live metadata and additional trailer coverage depend on TMDB configuration.
