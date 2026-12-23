@@ -1,6 +1,8 @@
-import { ArrowRight, Bookmark, Heart, Plus, Trash2 } from 'lucide-react';
+import { ArrowRight, Plus, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { featured } from '../lib/spotlight';
+import FilmPicker from '../components/FilmPicker';
 import MovieCard from '../components/MovieCard';
 import { Dialog, SectionHeading, State } from '../components/Shared';
 import { useAuth, useLibrary } from '../context/contexts';
@@ -11,6 +13,23 @@ const sections = {
   watchlist: 'Watchlist', favorite: 'Favorites', watched: 'Watched', disliked: 'Dislikes',
   reviews: 'Ratings & reviews', recent: 'Recently explored', collections: 'My collections', recommendations: 'For you',
 };
+
+function EmptyShelf({ tab }) {
+  const watchlist = tab === 'watchlist';
+  return <section className="empty-shelf">
+    <div>
+      <h2>{watchlist ? 'Your watchlist is empty.' : 'No favorites yet.'}</h2>
+      <p>{watchlist ? 'Bookmark a film to save it for later.' : 'Tap the heart on a film to keep it here.'}</p>
+      <div className="actions">
+        <Link className="btn primary" to="/discover">Browse films <ArrowRight size={16} /></Link>
+        <FilmPicker />
+      </div>
+    </div>
+    <div className="poster-fan" aria-hidden="true">
+      {featured.slice(0, 3).map(film => <img key={film.movie_id} alt="" src={film.poster_local} width="120" height="180" />)}
+    </div>
+  </section>;
+}
 
 function CollectionManager() {
   const collections = useResource('/collections/');
@@ -126,27 +145,26 @@ export default function Library() {
     </div>
     {message && <p className="error" role="alert">{message}</p>}
     {problem && <State error={new Error(problem)} retry={refresh} />}
-    <div className="library-stats">
-      <div><Bookmark size={18} /><b>{library.stats.watchlist ?? library.watchlist.length}</b><span>Watchlist</span></div>
-      <div><Heart size={18} /><b>{library.stats.favorite ?? library.favorite.length}</b><span>Favorites</span></div>
-      {user && <><div><b>{library.stats.watched ?? 0}</b><span>Watched</span></div><div><b>{library.stats.reviews ?? 0}</b><span>Reviews</span></div></>}
-    </div>
     <nav className="chips library-nav" aria-label="Library views">{available.map(key => <button key={key} type="button"
       aria-current={tab === key ? 'page' : undefined} className={`chip ${tab === key ? 'selected' : ''}`} onClick={() => {
         setParams(key === 'watchlist' ? {} : { tab: key });
         setQuery('');
-      }}>{sections[key]}</button>)}</nav>
+      }}>{sections[key]}{Array.isArray(library[key]) &&
+        <span aria-hidden="true">{library.stats[key] ?? library[key].length}</span>}</button>)}</nav>
     {tab === 'collections' ? <CollectionManager /> : <>
-      <div className="library-toolbar">
+      {list.length > 0 && <div className="library-toolbar">
         <label>Filter films<input value={query} onChange={e => setQuery(e.target.value)} placeholder="Film title" /></label>
         <label>Sort<select value={sort} onChange={e => setSort(e.target.value)}>
           <option value="latest">Default</option><option value="title">Title</option><option value="rating">Rating</option>
         </select></label>
+        {tab === 'watchlist' && library.watchlist.some(movie => !movie.unavailable) && <FilmPicker fromLibrary />}
         {tab === 'recent' && <button className="btn outline" type="button" disabled={clearing || !items.length}
           onClick={() => setConfirmHistory(true)}>Clear history</button>}
-      </div>
+      </div>}
       <State pending={loading || syncing || recommendation.pending} error={recommendation.error} retry={recommendation.refresh}
-        empty={!items.length ? query ? 'No films match this filter.' : 'There are no films in this view yet.' : undefined}>
+        empty={list.length && !items.length ? 'No films match this filter.' : undefined}>
+        {!list.length && !problem && (['watchlist', 'favorite'].includes(tab)
+          ? <EmptyShelf tab={tab} /> : <State empty="There are no films in this view yet." />)}
         <div className="movie-grid">{items.map(row => {
           const movie = row.movie || row;
           return <div key={movie.movie_id}>

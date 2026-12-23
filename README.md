@@ -6,22 +6,23 @@ CineSense is a movie discovery app built by [Ziyan Khan](https://ziyankhan.verce
 
 [Live demo](https://cine-sence-movie-recommendation.vercel.app/) · [Project walkthrough](https://cine-sence-movie-recommendation.vercel.app/engineering) · [API docs](https://cinesence-movierecommendation.onrender.com/api/v1/docs/) · [Model evaluation](docs/evaluation.md)
 
-![CineSense desktop homepage with title search, an Interstellar feature, and a project overview link](docs/screenshots/home-desktop.webp)
+![CineSense with a widescreen Interstellar feature, instant search and film shelves](docs/screenshots/home-desktop.webp)
 
 <details>
 <summary>Mobile screenshot</summary>
 
-<img src="docs/screenshots/home-mobile.webp" alt="CineSense homepage on a phone with title search above the featured film" width="390">
+<img src="docs/screenshots/home-mobile.webp" alt="Mobile CineSense with a swipeable film carousel, title search and film picker" width="390">
 
 </details>
 
 ## Try it in one minute
 
-1. Search for [Interstelar](https://cine-sence-movie-recommendation.vercel.app/discover?q=Interstelar) to see how title search handles a typo. Open [Interstellar](https://cine-sence-movie-recommendation.vercel.app/movie/157336) for similar films, recommendation reasons, and **Play trailer**.
-2. Save Interstellar to your watchlist, then open [My Library](https://cine-sence-movie-recommendation.vercel.app/library) to see the saved film. Guest saves stay in your browser.
-3. Try an [AI Concierge query](https://cine-sence-movie-recommendation.vercel.app/ai-concierge?q=Find+a+Hindi+comedy+released+after+2015) or build a [Cinema DNA taste profile](https://cine-sence-movie-recommendation.vercel.app/cinema-dna) to see how preferences affect the results.
+1. Search for [Interstelar](https://cine-sence-movie-recommendation.vercel.app/discover?q=Interstelar) to see how title search handles a typo. Open [Interstellar](https://cine-sence-movie-recommendation.vercel.app/movie/157336), select **See similar films**, then **Why this match?** under *The Martian*. Compare their shared themes, ratings and combined runtime.
+2. Save Interstellar to your watchlist, then open [My Library](https://cine-sence-movie-recommendation.vercel.app/library) to see the saved film. Use **Shuffle watchlist** to choose a film from your saves. Guest saves stay in your browser.
+3. On the [homepage](https://cine-sence-movie-recommendation.vercel.app/), try **Pick for me**. Choose Comedy and a two-hour limit. Pick again to cycle through the matching spotlight films.
+4. Try an [AI Concierge query](https://cine-sence-movie-recommendation.vercel.app/ai-concierge?q=Find+a+Hindi+comedy+released+after+2015) or build a [Cinema DNA taste profile](https://cine-sence-movie-recommendation.vercel.app/cinema-dna) to see how preferences affect the results.
 
-These flows work with a guest session. If the public backend has been idle, the first catalog request may take longer while Render starts.
+All four flows work as a guest. The homepage includes 43 poster-backed films, plus details and model results for four featured titles. You can browse these while Render starts. Full search, account sync and Concierge need the API.
 
 ## How it works
 

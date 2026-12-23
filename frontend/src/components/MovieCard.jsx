@@ -1,16 +1,16 @@
-import { Bookmark, Heart, Star, ArrowUpRight } from 'lucide-react';
+import { Bookmark, Heart, Star, Layers2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLibrary } from '../context/contexts';
+import { duration } from '../lib/spotlight';
 import { Artwork } from './Shared';
 
-export default function MovieCard({ movie, showReasons = false }) {
+export default function MovieCard({ movie, showReasons = false, onCompare }) {
   const { saved, change, syncing } = useLibrary();
   const id = movie.movie_id;
   return <article className="movie-card">
     <div className="poster">
       {movie.unavailable ? <Artwork movie={movie} /> : <Link className="poster-link" to={`/movie/${id}`} aria-label={`Explore ${movie.title}`}>
         <Artwork movie={movie} />
-        <span className="quick-detail"><ArrowUpRight size={17} /></span>
       </Link>}
       {movie.rating != null && <span className="rating" title="TMDB user rating"><Star size={12} fill="currentColor" /> {movie.rating.toFixed(1)}</span>}
       {!movie.unavailable && <div className="card-actions">
@@ -21,7 +21,11 @@ export default function MovieCard({ movie, showReasons = false }) {
       </div>}
     </div>
     <h3>{movie.unavailable ? movie.title : <Link to={`/movie/${id}`}>{movie.title}</Link>}</h3>
-    <p className="movie-meta">{[movie.year, movie.genres?.[0]].filter(Boolean).join(' · ') || (movie.unavailable ? 'Unavailable in current catalog' : 'Film')}</p>
+    <p className="movie-meta">{[movie.year, movie.genres?.[0], duration(movie.runtime)].filter(Boolean).join(' · ') || (movie.unavailable ? 'Unavailable in current catalog' : 'Film')}</p>
     {showReasons && movie.reasons?.length > 0 && <p className="reason">{movie.reasons[0]}</p>}
+    {onCompare && !!movie.reasons?.length && <button className="text-link why-match" type="button"
+      aria-label={`Why this match? ${movie.title}`} onClick={() => onCompare(movie)}>
+      <Layers2 size={14} /> Why this match?
+    </button>}
   </article>;
 }

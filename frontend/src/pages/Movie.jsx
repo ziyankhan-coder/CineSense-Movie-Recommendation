@@ -1,6 +1,9 @@
 import { Bookmark, Check, Heart, Play, Star, ThumbsDown } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { featured } from '../lib/spotlight';
+import related from '../lib/related.json';
+import MatchDialog from '../components/MatchDialog';
 import MovieCard from '../components/MovieCard';
 import { Artwork, Carousel, Dialog, SectionHeading, State } from '../components/Shared';
 import { useAuth, useLibrary } from '../context/contexts';
@@ -94,11 +97,15 @@ function Reviews({ id }) {
 export default function Movie() {
   const { id } = useParams();
   const details = useResource(`/movies/${encodeURIComponent(id)}/`);
-  const similar = useResource(details.data ? `/movies/${id}/similar/` : null);
+  const preview = featured.find(item => String(item.movie_id) === id);
+  const movie = details.data || preview;
+  const similar = useResource(movie ? `/movies/${movie.movie_id}/similar/` : null);
+  const fallback = preview && related[preview.movie_id];
+  const matches = similar.data?.results ?? fallback;
   const { user } = useAuth();
   const { saved, change, syncing, refresh } = useLibrary();
   const [trailerId, setTrailerId] = useState(null);
-  const movie = details.data;
+  const [comparison, setComparison] = useState(null);
   const movieId = movie?.movie_id;
   const userId = user?.id;
   useEffect(() => {
@@ -113,7 +120,7 @@ export default function Movie() {
     <Link className="text-link" to="/discover">Back to Discover</Link></div>;
   return <>
     <header className="movie-hero">
-      {movie.backdrop && <img className="movie-backdrop" src={movie.backdrop_local || movie.backdrop} alt="" width="1280" height="720" />}
+      {(movie.backdrop_local || movie.backdrop) && <img className="movie-backdrop" src={movie.backdrop_local || movie.backdrop} alt="" width="1280" height="720" />}
       <div className="container movie-hero-content">
         <div className="detail-poster"><Artwork movie={movie} eager /></div>
         <div className="movie-copy">
@@ -130,23 +137,32 @@ export default function Movie() {
               <button className="btn outline" type="button" key={kind} aria-pressed={saved(kind, movieId)} disabled={syncing}
                 onClick={() => change(movie, kind)}><Icon size={16} /> {label}</button>)}
           </div>
-          {!movie.trailer && <p className="fine-print">A verified official trailer is unavailable.</p>}
+          <a className="text-link" href="#similar">See similar films ↓</a>
+          {!movie.trailer && !details.pending && <p className="fine-print">A verified official trailer is unavailable.</p>}
         </div>
       </div>
     </header>
+    {details.error && <div className="container shelf-error">Showing catalog details.
+      <button className="text-link" onClick={details.refresh}>Refresh film</button></div>}
     <section className="container content-section detail-body">
       <div><SectionHeading title="Synopsis" /><p>{movie.overview || 'A synopsis is unavailable.'}</p></div>
-      <dl className="credits"><div><dt>Director</dt><dd>{movie.directors?.join(', ') || 'Unavailable'}</dd></div>
-        <div><dt>Cast</dt><dd>{movie.cast?.join(', ') || 'Unavailable'}</dd></div></dl>
+      <dl className="credits"><div><dt>Director</dt><dd>{movie.directors?.length ? movie.directors.map(name =>
+        <Link key={name} to={`/discover?${new URLSearchParams({ director: name })}`}>{name}</Link>) : 'Unavailable'}</dd></div>
+        <div><dt>Cast</dt><dd>{movie.cast?.length ? movie.cast.map(name =>
+          <Link key={name} to={`/discover?${new URLSearchParams({ actor: name })}`}>{name}</Link>) : 'Unavailable'}</dd></div></dl>
       {user && <AddToCollection movieId={movieId} />}
     </section>
-    <section className="container content-section">
-      <SectionHeading title="Similar films" />
-      <State pending={similar.pending} error={similar.error} retry={similar.refresh}
-        empty={similar.data?.results.length === 0 ? 'The catalog has no verified similar films for this title yet.' : undefined}>
-        {similar.data?.results.length > 0 && <Carousel label="similar films">{similar.data.results.map(row => <MovieCard key={row.movie_id} movie={row} showReasons />)}</Carousel>}
+    <section id="similar" className="container content-section related-films">
+      {!matches?.length && <SectionHeading title="Similar films" />}
+      <State pending={!matches && similar.pending} error={!matches && similar.error} retry={similar.refresh}
+        empty={matches?.length === 0 ? 'The catalog has no verified similar films for this title yet.' : undefined}>
+        {matches?.length > 0 && <Carousel label="similar films" heading={<h2>Similar films</h2>}>{matches.map(row =>
+          <MovieCard key={row.movie_id} movie={row} showReasons onCompare={match => setComparison({ movieId, match })} />)}</Carousel>}
       </State>
+      {fallback && similar.error && <div className="shelf-error">Showing saved catalog matches.
+        <button className="text-link" onClick={similar.refresh}>Refresh matches</button></div>}
     </section>
+    {comparison?.movieId === movieId && <MatchDialog movie={movie} match={comparison.match} close={() => setComparison(null)} />}
     <Reviews key={id} id={id} />
     {trailerId === movieId && <Trailer movie={movie} close={() => setTrailerId(null)} />}
   </>;

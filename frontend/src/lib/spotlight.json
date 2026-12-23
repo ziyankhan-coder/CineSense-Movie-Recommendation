@@ -1,0 +1,697 @@
+{
+  "featured": [
+    157336,
+    27205,
+    286217,
+    244786
+  ],
+  "films": [
+    {
+      "movie_id": 211672,
+      "title": "Minions",
+      "year": 2015,
+      "runtime": 91,
+      "genres": [
+        "Family",
+        "Animation",
+        "Adventure",
+        "Comedy"
+      ],
+      "language": "en",
+      "rating": 6.4,
+      "poster_local": "/art/211672-poster.webp",
+      "backdrop_local": "/art/211672-backdrop.webp"
+    },
+    {
+      "movie_id": 157336,
+      "title": "Interstellar",
+      "year": 2014,
+      "runtime": 169,
+      "genres": [
+        "Adventure",
+        "Drama",
+        "Science Fiction"
+      ],
+      "language": "en",
+      "rating": 8.1,
+      "poster_local": "/art/157336-poster.webp",
+      "backdrop_local": "/art/interstellar-1280.webp",
+      "directors": [
+        "Christopher Nolan"
+      ],
+      "cast": [
+        "Matthew McConaughey",
+        "Jessica Chastain",
+        "Anne Hathaway",
+        "Michael Caine",
+        "Casey Affleck",
+        "Mackenzie Foy"
+      ],
+      "release_date": "2014-11-05",
+      "tagline": "Mankind was born on Earth. It was never meant to die here.",
+      "vote_count": 10867,
+      "trailer": "zSWdZVtXT7E",
+      "source": "tmdb_snapshot",
+      "overview": "Interstellar chronicles the adventures of a group of explorers who make use of a newly discovered wormhole to surpass the limitations on human space travel and conquer the vast distances involved in an interstellar voyage."
+    },
+    {
+      "movie_id": 293660,
+      "title": "Deadpool",
+      "year": 2016,
+      "runtime": 108,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Comedy"
+      ],
+      "language": "en",
+      "rating": 7.4,
+      "poster_local": "/art/293660-poster.webp"
+    },
+    {
+      "movie_id": 118340,
+      "title": "Guardians of the Galaxy",
+      "year": 2014,
+      "runtime": 121,
+      "genres": [
+        "Action",
+        "Science Fiction",
+        "Adventure"
+      ],
+      "language": "en",
+      "rating": 7.9,
+      "poster_local": "/art/118340-poster.webp"
+    },
+    {
+      "movie_id": 76341,
+      "title": "Mad Max: Fury Road",
+      "year": 2015,
+      "runtime": 120,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Science Fiction",
+        "Thriller"
+      ],
+      "language": "en",
+      "rating": 7.2,
+      "poster_local": "/art/76341-poster.webp"
+    },
+    {
+      "movie_id": 135397,
+      "title": "Jurassic World",
+      "year": 2015,
+      "runtime": 124,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Science Fiction",
+        "Thriller"
+      ],
+      "language": "en",
+      "rating": 6.5,
+      "poster_local": "/art/135397-poster.webp"
+    },
+    {
+      "movie_id": 22,
+      "title": "Pirates of the Caribbean: The Curse of the Black Pearl",
+      "year": 2003,
+      "runtime": 143,
+      "genres": [
+        "Adventure",
+        "Fantasy",
+        "Action"
+      ],
+      "language": "en",
+      "rating": 7.5,
+      "poster_local": "/art/22-poster.webp",
+      "backdrop_local": "/art/22-backdrop.webp"
+    },
+    {
+      "movie_id": 119450,
+      "title": "Dawn of the Planet of the Apes",
+      "year": 2014,
+      "runtime": 130,
+      "genres": [
+        "Science Fiction",
+        "Action",
+        "Drama",
+        "Thriller"
+      ],
+      "language": "en",
+      "rating": 7.3,
+      "poster_local": "/art/119450-poster.webp"
+    },
+    {
+      "movie_id": 131631,
+      "title": "The Hunger Games: Mockingjay - Part 1",
+      "year": 2014,
+      "runtime": 123,
+      "genres": [
+        "Science Fiction",
+        "Adventure",
+        "Thriller"
+      ],
+      "language": "en",
+      "rating": 6.6,
+      "poster_local": "/art/131631-poster.webp"
+    },
+    {
+      "movie_id": 177572,
+      "title": "Big Hero 6",
+      "year": 2014,
+      "runtime": 102,
+      "genres": [
+        "Adventure",
+        "Family",
+        "Animation",
+        "Action",
+        "Comedy"
+      ],
+      "language": "en",
+      "rating": 7.8,
+      "poster_local": "/art/177572-poster.webp"
+    },
+    {
+      "movie_id": 87101,
+      "title": "Terminator Genisys",
+      "year": 2015,
+      "runtime": 126,
+      "genres": [
+        "Science Fiction",
+        "Action",
+        "Thriller",
+        "Adventure"
+      ],
+      "language": "en",
+      "rating": 5.8,
+      "poster_local": "/art/87101-poster.webp"
+    },
+    {
+      "movie_id": 271110,
+      "title": "Captain America: Civil War",
+      "year": 2016,
+      "runtime": 147,
+      "genres": [
+        "Adventure",
+        "Action",
+        "Science Fiction"
+      ],
+      "language": "en",
+      "rating": 7.1,
+      "poster_local": "/art/271110-poster.webp"
+    },
+    {
+      "movie_id": 244786,
+      "title": "Whiplash",
+      "year": 2014,
+      "runtime": 105,
+      "genres": [
+        "Drama"
+      ],
+      "language": "en",
+      "rating": 8.3,
+      "poster_local": "/art/244786-poster.webp",
+      "backdrop_local": "/art/244786-backdrop.webp",
+      "directors": [
+        "Damien Chazelle"
+      ],
+      "cast": [
+        "Miles Teller",
+        "J.K. Simmons",
+        "Melissa Benoist",
+        "Austin Stowell",
+        "Jayson Blair",
+        "Kavita Patil"
+      ],
+      "release_date": "2014-10-10",
+      "tagline": "The road to greatness can take you to the edge.",
+      "vote_count": 4254,
+      "trailer": null,
+      "source": "tmdb_snapshot",
+      "overview": "Under the direction of a ruthless instructor, a talented young drummer begins to pursue perfection at any cost, even his humanity."
+    },
+    {
+      "movie_id": 155,
+      "title": "The Dark Knight",
+      "year": 2008,
+      "runtime": 152,
+      "genres": [
+        "Drama",
+        "Action",
+        "Crime",
+        "Thriller"
+      ],
+      "language": "en",
+      "rating": 8.2,
+      "poster_local": "/art/155-poster.webp"
+    },
+    {
+      "movie_id": 286217,
+      "title": "The Martian",
+      "year": 2015,
+      "runtime": 141,
+      "genres": [
+        "Drama",
+        "Adventure",
+        "Science Fiction"
+      ],
+      "language": "en",
+      "rating": 7.6,
+      "poster_local": "/art/286217-poster.webp",
+      "backdrop_local": "/art/286217-backdrop.webp",
+      "directors": [
+        "Ridley Scott"
+      ],
+      "cast": [
+        "Matt Damon",
+        "Jessica Chastain",
+        "Kristen Wiig",
+        "Jeff Daniels",
+        "Michael Peña",
+        "Sean Bean"
+      ],
+      "release_date": "2015-09-30",
+      "tagline": "Bring Him Home",
+      "vote_count": 7268,
+      "trailer": null,
+      "source": "tmdb_snapshot",
+      "overview": "During a manned mission to Mars, Astronaut Mark Watney is presumed dead after a fierce storm and left behind by his crew. But Watney has survived and finds himself stranded and alone on the hostile planet. With only meager supplies, he must draw upon his ingenuity, wit and spirit to subsist and find a way to signal to Earth that he is alive."
+    },
+    {
+      "movie_id": 27205,
+      "title": "Inception",
+      "year": 2010,
+      "runtime": 148,
+      "genres": [
+        "Action",
+        "Thriller",
+        "Science Fiction",
+        "Mystery",
+        "Adventure"
+      ],
+      "language": "en",
+      "rating": 8.1,
+      "poster_local": "/art/27205-poster.webp",
+      "backdrop_local": "/art/27205-backdrop.webp",
+      "directors": [
+        "Christopher Nolan"
+      ],
+      "cast": [
+        "Leonardo DiCaprio",
+        "Joseph Gordon-Levitt",
+        "Ellen Page",
+        "Tom Hardy",
+        "Ken Watanabe",
+        "Cillian Murphy"
+      ],
+      "release_date": "2010-07-14",
+      "tagline": "Your mind is the scene of the crime.",
+      "vote_count": 13752,
+      "trailer": null,
+      "source": "tmdb_snapshot",
+      "overview": "Cobb, a skilled thief who commits corporate espionage by infiltrating the subconscious of his targets is offered a chance to regain his old life as payment for a task considered to be impossible: \"inception\", the implantation of another person's idea into a target's subconscious."
+    },
+    {
+      "movie_id": 109445,
+      "title": "Frozen",
+      "year": 2013,
+      "runtime": 102,
+      "genres": [
+        "Animation",
+        "Adventure",
+        "Family"
+      ],
+      "language": "en",
+      "rating": 7.3,
+      "poster_local": "/art/109445-poster.webp"
+    },
+    {
+      "movie_id": 209112,
+      "title": "Batman v Superman: Dawn of Justice",
+      "year": 2016,
+      "runtime": 151,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ],
+      "language": "en",
+      "rating": 5.7,
+      "poster_local": "/art/209112-poster.webp"
+    },
+    {
+      "movie_id": 19995,
+      "title": "Avatar",
+      "year": 2009,
+      "runtime": 162,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy",
+        "Science Fiction"
+      ],
+      "language": "en",
+      "rating": 7.2,
+      "poster_local": "/art/19995-poster.webp"
+    },
+    {
+      "movie_id": 550,
+      "title": "Fight Club",
+      "year": 1999,
+      "runtime": 139,
+      "genres": [
+        "Drama"
+      ],
+      "language": "en",
+      "rating": 8.3,
+      "poster_local": "/art/550-poster.webp"
+    },
+    {
+      "movie_id": 58,
+      "title": "Pirates of the Caribbean: Dead Man's Chest",
+      "year": 2006,
+      "runtime": 151,
+      "genres": [
+        "Adventure",
+        "Fantasy",
+        "Action"
+      ],
+      "language": "en",
+      "rating": 7.0,
+      "poster_local": "/art/58-poster.webp"
+    },
+    {
+      "movie_id": 205596,
+      "title": "The Imitation Game",
+      "year": 2014,
+      "runtime": 113,
+      "genres": [
+        "History",
+        "Drama",
+        "Thriller",
+        "War"
+      ],
+      "language": "en",
+      "rating": 8.0,
+      "poster_local": "/art/205596-poster.webp"
+    },
+    {
+      "movie_id": 98566,
+      "title": "Teenage Mutant Ninja Turtles",
+      "year": 2014,
+      "runtime": 101,
+      "genres": [
+        "Science Fiction",
+        "Action",
+        "Adventure",
+        "Fantasy",
+        "Comedy"
+      ],
+      "language": "en",
+      "rating": 5.8,
+      "poster_local": "/art/98566-poster.webp"
+    },
+    {
+      "movie_id": 210577,
+      "title": "Gone Girl",
+      "year": 2014,
+      "runtime": 145,
+      "genres": [
+        "Mystery",
+        "Thriller",
+        "Drama"
+      ],
+      "language": "en",
+      "rating": 7.9,
+      "poster_local": "/art/210577-poster.webp"
+    },
+    {
+      "movie_id": 198663,
+      "title": "The Maze Runner",
+      "year": 2014,
+      "runtime": 113,
+      "genres": [
+        "Action",
+        "Mystery",
+        "Science Fiction",
+        "Thriller"
+      ],
+      "language": "en",
+      "rating": 7.0,
+      "poster_local": "/art/198663-poster.webp"
+    },
+    {
+      "movie_id": 17578,
+      "title": "The Adventures of Tintin",
+      "year": 2011,
+      "runtime": 107,
+      "genres": [
+        "Adventure",
+        "Animation",
+        "Mystery"
+      ],
+      "language": "en",
+      "rating": 6.7,
+      "poster_local": "/art/17578-poster.webp"
+    },
+    {
+      "movie_id": 593,
+      "title": "Solaris",
+      "year": 1972,
+      "runtime": 167,
+      "genres": [
+        "Drama",
+        "Science Fiction",
+        "Adventure",
+        "Mystery"
+      ],
+      "language": "ru",
+      "rating": 7.7,
+      "poster_local": "/art/593-poster.webp",
+      "backdrop_local": "/art/593-backdrop.webp"
+    },
+    {
+      "movie_id": 802,
+      "title": "Lolita",
+      "year": 1962,
+      "runtime": 153,
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "language": "en",
+      "rating": 7.3,
+      "poster_local": "/art/802-poster.webp"
+    },
+    {
+      "movie_id": 1725,
+      "title": "West Side Story",
+      "year": 1961,
+      "runtime": 152,
+      "genres": [
+        "Crime",
+        "Drama",
+        "Music"
+      ],
+      "language": "en",
+      "rating": 7.0,
+      "poster_local": "/art/1725-poster.webp"
+    },
+    {
+      "movie_id": 2841,
+      "title": "A Very Long Engagement",
+      "year": 2004,
+      "runtime": 133,
+      "genres": [
+        "Drama"
+      ],
+      "language": "fr",
+      "rating": 7.1,
+      "poster_local": "/art/2841-poster.webp"
+    },
+    {
+      "movie_id": 191714,
+      "title": "The Lunchbox",
+      "year": 2013,
+      "runtime": 104,
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "language": "hi",
+      "rating": 7.3,
+      "poster_local": "/art/191714-poster.webp",
+      "backdrop_local": "/art/191714-backdrop.webp"
+    },
+    {
+      "movie_id": 456570,
+      "title": "Hindi Medium",
+      "year": 2017,
+      "runtime": 132,
+      "genres": [
+        "Comedy",
+        "Drama"
+      ],
+      "language": "hi",
+      "rating": 7.423,
+      "poster_local": "/art/456570-poster.webp",
+      "backdrop_local": "/art/456570-backdrop.webp"
+    },
+    {
+      "movie_id": 533991,
+      "title": "Stree",
+      "year": 2018,
+      "runtime": 128,
+      "genres": [
+        "Horror",
+        "Comedy"
+      ],
+      "language": "hi",
+      "rating": 7.02,
+      "poster_local": "/art/533991-poster.webp",
+      "backdrop_local": "/art/533991-backdrop.webp"
+    },
+    {
+      "movie_id": 596650,
+      "title": "Chhichhore",
+      "year": 2019,
+      "runtime": 146,
+      "genres": [
+        "Romance",
+        "Comedy",
+        "Drama"
+      ],
+      "language": "hi",
+      "rating": 7.693,
+      "poster_local": "/art/596650-poster.webp",
+      "backdrop_local": "/art/596650-backdrop.webp"
+    },
+    {
+      "movie_id": 467106,
+      "title": "Bareilly Ki Barfi",
+      "year": 2017,
+      "runtime": 123,
+      "genres": [
+        "Comedy",
+        "Romance"
+      ],
+      "language": "hi",
+      "rating": 6.922,
+      "poster_local": "/art/467106-poster.webp",
+      "backdrop_local": "/art/467106-backdrop.webp"
+    },
+    {
+      "movie_id": 547654,
+      "title": "Badhaai Ho",
+      "year": 2018,
+      "runtime": 125,
+      "genres": [
+        "Comedy",
+        "Romance",
+        "Drama"
+      ],
+      "language": "hi",
+      "rating": 7.295,
+      "poster_local": "/art/547654-poster.webp",
+      "backdrop_local": "/art/547654-backdrop.webp"
+    },
+    {
+      "movie_id": 915831,
+      "title": "Monica, O My Darling",
+      "year": 2022,
+      "runtime": 129,
+      "genres": [
+        "Crime",
+        "Comedy",
+        "Drama",
+        "Mystery",
+        "Thriller"
+      ],
+      "language": "hi",
+      "rating": 7.112,
+      "poster_local": "/art/915831-poster.webp",
+      "backdrop_local": "/art/915831-backdrop.webp"
+    },
+    {
+      "movie_id": 585062,
+      "title": "Luka Chuppi",
+      "year": 2019,
+      "runtime": 126,
+      "genres": [
+        "Comedy",
+        "Romance"
+      ],
+      "language": "hi",
+      "rating": 5.944,
+      "poster_local": "/art/585062-poster.webp",
+      "backdrop_local": "/art/585062-backdrop.webp"
+    },
+    {
+      "movie_id": 480,
+      "title": "Monsoon Wedding",
+      "year": 2001,
+      "runtime": 114,
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Romance"
+      ],
+      "language": "hi",
+      "rating": 6.8,
+      "poster_local": "/art/480-poster.webp"
+    },
+    {
+      "movie_id": 132316,
+      "title": "Jab Tak Hai Jaan",
+      "year": 2012,
+      "runtime": 176,
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "language": "hi",
+      "rating": 7.3,
+      "poster_local": "/art/132316-poster.webp"
+    },
+    {
+      "movie_id": 7913,
+      "title": "Rang De Basanti",
+      "year": 2006,
+      "runtime": 157,
+      "genres": [
+        "Drama"
+      ],
+      "language": "hi",
+      "rating": 7.2,
+      "poster_local": "/art/7913-poster.webp"
+    },
+    {
+      "movie_id": 801526,
+      "title": "Darlings",
+      "year": 2022,
+      "runtime": 134,
+      "genres": [
+        "Comedy"
+      ],
+      "language": "hi",
+      "rating": 6.932,
+      "poster_local": "/art/801526-poster.webp",
+      "backdrop_local": "/art/801526-backdrop.webp"
+    },
+    {
+      "movie_id": 946025,
+      "title": "Kathal",
+      "year": 2023,
+      "runtime": 115,
+      "genres": [
+        "Comedy",
+        "Drama"
+      ],
+      "language": "hi",
+      "rating": 6.31,
+      "poster_local": "/art/946025-poster.webp",
+      "backdrop_local": "/art/946025-backdrop.webp"
+    }
+  ]
+}

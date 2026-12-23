@@ -1,77 +1,117 @@
-import { ArrowRight, ArrowUpRight, Code2, Film, Orbit, Search, Sparkles } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Bookmark, ChevronLeft, ChevronRight, Code2, Orbit, Sparkles, Star } from 'lucide-react';
 import * as m from 'motion/react-m';
 import { AnimatePresence, useReducedMotion } from 'motion/react';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import MovieCard from '../components/MovieCard';
 import EditorialCard from '../components/EditorialCard';
-import { Carousel, FilmSkeletons, Reveal, SectionHeading, State } from '../components/Shared';
+import FilmPicker from '../components/FilmPicker';
+import FilmSearch from '../components/FilmSearch';
+import { Carousel, Reveal, SectionHeading, State } from '../components/Shared';
 import { moods, prompts } from '../lib/content';
 import metrics from '../lib/metrics.json';
+import { duration, featured, spotlight } from '../lib/spotlight';
 import { useResource } from '../lib/useResource';
-import { useAuth } from '../context/contexts';
+import { useAuth, useLibrary } from '../context/contexts';
 
-const interstellar = { movie_id: 157336, title: 'Interstellar', year: 2014, genres: ['Science Fiction', 'Adventure'],
-  backdrop: '/art/interstellar-1280.webp', backdrop_small: '/art/interstellar-768.webp' };
-
-function Hero({ features }) {
+function Hero() {
   const [active, setActive] = useState(0);
-  const [query, setQuery] = useState('');
+  const { saved, change, syncing } = useLibrary();
   const reduce = useReducedMotion();
-  const navigate = useNavigate();
-  const available = features?.filter(film => film.backdrop_local || film.backdrop || film.movie_id === interstellar.movie_id);
-  const items = available?.length ? available : [interstellar];
-  const selected = active < items.length ? active : 0;
-  const movie = items[selected];
-  const image = movie.movie_id === interstellar.movie_id ? interstellar : movie;
-  function search(event) {
-    event.preventDefault();
-    if (query.trim()) navigate(`/discover?${new URLSearchParams({ q: query.trim() })}`);
+  const touch = useRef(null);
+  const movie = featured[active];
+  function move(step) {
+    setActive(index => (index + step + featured.length) % featured.length);
   }
+  function swipe(event) {
+    if (!touch.current) return;
+    const end = event.changedTouches[0];
+    const dx = end.clientX - touch.current.clientX;
+    const dy = end.clientY - touch.current.clientY;
+    touch.current = null;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) move(dx > 0 ? -1 : 1);
+  }
+
   return <section className="hero" aria-labelledby="hero-heading">
+    <div className="hero-art" aria-hidden="true">
+      <AnimatePresence initial={false}>
+        <m.img key={movie.movie_id} alt="" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+          transition={{ duration: reduce ? 0 : .45 }} src={movie.backdrop_local}
+          srcSet={movie.movie_id === 157336 ? '/art/interstellar-768.webp 768w, /art/interstellar-1280.webp 1280w' : undefined}
+          sizes="(max-width: 700px) 100vw, 75vw" fetchPriority="high" width="1280" height="720" />
+      </AnimatePresence>
+    </div>
     <div className="container hero-main">
       <div className="hero-copy">
-        <p className="eyebrow hero-label"><Film size={15} /> Movie discovery</p>
+        <p className="eyebrow hero-label">{metrics.catalog_movies.toLocaleString('en-US')} films to explore</p>
         <h1 id="hero-heading">Find your next <em>favorite film.</em></h1>
-        <p className="hero-description">Search for a movie you love, find similar films, and save what you want to watch next.</p>
-        <form className="cinema-search hero-search" role="search" aria-label="Find a film" onSubmit={search}>
-          <Search size={20} aria-hidden="true" /><input aria-label="Search for a movie" placeholder="Search for a movie…" type="search"
-            value={query} maxLength={120} onChange={event => setQuery(event.target.value)} />
-          <button className="btn primary" type="submit" disabled={!query.trim()}>Search</button>
-        </form>
+        <p className="hero-description">Find films like the ones you love and see why they match.</p>
+        <FilmSearch />
         <div className="actions">
-          <Link className="text-link" to="/discover">Browse all films <ArrowRight size={16} /></Link>
-          <Link className="text-link" to="/ai-concierge"><Sparkles size={16} /> Ask the AI Concierge</Link>
+          <FilmPicker />
+          <Link className="text-link" to="/ai-concierge"><Sparkles size={16} /> Ask AI Concierge</Link>
         </div>
       </div>
-      <div className="hero-feature">
-        <AnimatePresence initial={false}>
-          <m.div className="hero-picture" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            transition={{ duration: reduce ? 0 : .35 }} key={movie.movie_id}>
-            <img src={image.backdrop_local || image.backdrop} alt="" decoding="async" fetchPriority={selected === 0 ? 'high' : 'auto'}
-              srcSet={!image.backdrop_local && image.backdrop_small ? `${image.backdrop_small} 768w, ${image.backdrop} 1280w` : undefined}
-              sizes="(max-width: 850px) 100vw, 55vw" width="1280" height="720" />
-          </m.div>
-        </AnimatePresence>
-        <div className="hero-shading" />
-        <div className="hero-caption">
-          <div className="feature-index">Featured film</div>
-          <Link to={`/movie/${movie.movie_id}`}>{movie.title} <ArrowUpRight size={19} /></Link>
-          <small>{[movie.year, movie.genres?.[0]].filter(Boolean).join(' · ')}</small>
+      <div className="hero-feature" role="group" aria-label="Featured films"
+        onTouchStart={event => { touch.current = event.touches.length === 1 ? event.touches[0] : null; }}
+        onTouchCancel={() => { touch.current = null; }} onTouchEnd={swipe}>
+        <div className="feature-caption">
+          <div aria-live="polite" aria-atomic="true">
+            <Link to={`/movie/${movie.movie_id}`}>{movie.title} <ArrowUpRight size={21} /></Link>
+            <p><span><Star size={13} fill="currentColor" />{movie.rating?.toFixed(1)}</span>
+              {movie.year}  ·  {duration(movie.runtime)}  ·  {movie.genres[0]}</p>
+          </div>
+          <button className="icon-btn" type="button" aria-label={`Watchlist for featured film ${movie.title}`}
+            aria-pressed={saved('watchlist', movie.movie_id)} disabled={syncing} onClick={() => change(movie, 'watchlist')}>
+            <Bookmark size={19} />
+          </button>
         </div>
-        {items.length > 1 && <div className="hero-selector" role="group" aria-label="Featured films">
-          {items.map((film, i) => <button key={film.movie_id} type="button" onClick={() => setActive(i)} aria-label={`Feature ${film.title}`}
-            aria-pressed={selected === i}><span /></button>)}
-        </div>}
+        <div className="hero-selector">
+          <button className="icon-btn" type="button" aria-label="Previous featured film" onClick={() => move(-1)}><ChevronLeft size={19} /></button>
+          {featured.map((film, index) => <button className="feature-thumb" key={film.movie_id} type="button"
+            onClick={() => setActive(index)} aria-label={`Feature ${film.title}`} aria-pressed={active === index}>
+            <img alt="" src={film.movie_id === 157336 ? '/art/interstellar-768.webp' : film.backdrop_local} width="76" height="44" fetchPriority="low" />
+          </button>)}
+          <button className="icon-btn" type="button" aria-label="Next featured film" onClick={() => move(1)}><ChevronRight size={19} /></button>
+        </div>
       </div>
     </div>
   </section>;
 }
 
+const shelves = [
+  ['Popular', 'sort=popularity'],
+  ['Hindi cinema', 'language=hi', film => film.language === 'hi'],
+  ['Under 2 hours', 'runtime_max=119', film => film.runtime > 0 && film.runtime < 120],
+  ['Sci-fi', 'genre=Science+Fiction', film => film.genres.includes('Science Fiction')],
+];
+
+function FilmShelf() {
+  const popular = useResource('/movies/trending/');
+  const [index, setIndex] = useState(0);
+  const [label, params, filter] = shelves[index];
+  const trending = popular.data?.source === 'trending';
+  const movies = filter ? spotlight.filter(filter) : (popular.data?.results?.length ? popular.data.results : spotlight);
+  return <section className="container film-shelf" aria-labelledby="shelf-title">
+    <Carousel key={label} label={`${label.toLowerCase()} films`} heading={<>
+      <h2 id="shelf-title">{trending && !index ? 'Trending now' : 'Film picks'}</h2>
+      <div className="shelf-options" role="group" aria-label="Film shelves">
+        {shelves.map(([name], i) => <button type="button" key={name} aria-pressed={i === index}
+          onClick={() => setIndex(i)}>{!i && trending ? 'Trending' : name}</button>)}
+      </div>
+      <Link to={`/discover?${params}`} className="text-link">Browse films <ArrowUpRight size={16} /></Link>
+    </>}>
+      {movies.slice(0, 12).map(movie => <MovieCard key={movie.movie_id} movie={movie} />)}
+    </Carousel>
+    {!index && popular.error && <div className="shelf-error" role="status">
+      Showing saved catalog picks. {popular.error.message}
+      <button className="text-link" onClick={popular.refresh}>Try again</button>
+    </div>}
+  </section>;
+}
+
 export default function Home() {
   const { user } = useAuth();
-  const feature = useResource('/movies/featured/');
-  const popular = useResource('/movies/trending/');
   const editorial = useResource('/editorial/');
   const picks = useResource(user ? '/recommendations/personalized/' : null);
   const [query, setQuery] = useState('');
@@ -81,19 +121,8 @@ export default function Home() {
   }
 
   return <>
-    <Hero features={feature.data?.results} />
-    <section className="container home-project" aria-label="About CineSense">
-      <div className="home-project-copy"><Code2 size={22} /><p><strong>Built for movie discovery</strong>
-        <span>{metrics.catalog_movies.toLocaleString('en-US')} films · React, Django REST Framework and scikit-learn</span></p></div>
-      <Link className="text-link" to="/engineering">See the project overview <ArrowUpRight size={17} /></Link>
-    </section>
-    <section className="container content-section">
-      <SectionHeading label="THE FILM SHELF" title={popular.data?.source === 'trending' ? 'Trending now' : 'Popular in the catalog'}
-        to="/discover?sort=popularity" action="Browse films" />
-      {popular.pending ? <FilmSkeletons /> : <State error={popular.error} retry={popular.refresh}>
-        {popular.data && <Carousel label="popular films">{popular.data.results.slice(0, 12).map(movie => <MovieCard key={movie.movie_id} movie={movie} />)}</Carousel>}
-      </State>}
-    </section>
+    <Hero />
+    <FilmShelf />
     <section className="container content-section moods-section">
       <Reveal><SectionHeading label="FOLLOW A FEELING" title="Discover by mood" /></Reveal>
       <div className="mood-grid">{moods.map(([id, name, icon]) => <Link key={id}
@@ -131,6 +160,11 @@ export default function Home() {
         </form>
         <button type="button" className="example-chat" onClick={() => begin(prompts[1])}>{prompts[1]} <ArrowUpRight size={15} /></button>
       </Reveal>
+    </section>
+    <section className="container home-project" aria-label="About CineSense">
+      <div className="home-project-copy"><Code2 size={22} /><p><strong>How CineSense works</strong>
+        <span>{metrics.catalog_movies.toLocaleString('en-US')} films · React, Django REST Framework and scikit-learn</span></p></div>
+      <Link className="text-link" to="/engineering">Project overview <ArrowUpRight size={17} /></Link>
     </section>
   </>;
 }
